@@ -182,7 +182,7 @@ td.plk:hover .n{text-decoration:underline}
 .views{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .view{grid-area:1/1;display:flex;flex-direction:column;gap:12px;min-width:0;opacity:0;visibility:hidden;transition:opacity .13s ease,visibility 0s .13s}
 .view.on{opacity:1;visibility:visible;transition:opacity .22s ease .13s}
-.intro{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.intro{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
 .btn select{border:0;background:none;font:inherit;font-weight:500;color:inherit;height:40px;padding:0 2px;cursor:pointer;outline:none}
 .btn select option{background:var(--surface);color:var(--ink)}
 .btn:focus-within{outline:2px solid var(--brand);outline-offset:2px}
@@ -191,14 +191,23 @@ td.plk:hover .n{text-decoration:underline}
 .pw table{border-collapse:separate;border-spacing:0;width:100%}
 .pw th{position:sticky;top:0;z-index:2;background:var(--surface);height:62px;box-sizing:border-box;padding:0 14px;text-align:right;font-weight:400;font-size:12px;line-height:15px;color:var(--ink3);border-bottom:1.5px solid var(--ink);white-space:nowrap}
 .pw th b{display:block;font:600 14px/18px var(--f-disp);color:var(--ink)}
-.pw td{height:54px;box-sizing:border-box;padding:0 14px;border-top:1px solid var(--line2);text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .3s ease}
+.pw td{height:68px;box-sizing:border-box;padding:0 14px;border-top:1px solid var(--line2);text-align:right;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .3s ease}
 .pw th:first-child,.pw td:first-child{text-align:left}
 .pw td b{display:block;font-size:13.5px;font-weight:600;line-height:19px}
 .pw td small{display:block;font-size:12px;line-height:16px;color:var(--ink3)}
 .pw tr.hl td{background:var(--brand-bg)}
-.pw input{width:112px;height:36px;box-sizing:border-box;border:1.5px solid var(--line-control);border-radius:12px;background:var(--surface);color:var(--ink);font:500 14px var(--f-text);font-variant-numeric:tabular-nums;text-align:right;padding:0 10px}
+.pw input{width:112px;height:34px;box-sizing:border-box;border:1.5px solid var(--line-control);border-radius:12px;background:var(--surface);color:var(--ink);font:500 14px var(--f-text);font-variant-numeric:tabular-nums;text-align:right;padding:0 10px}
 .pw input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.pw .no{color:var(--ink3)}
+.pw input::placeholder{color:var(--ink3);opacity:1}
+.pw input.calc::placeholder{font-style:italic;color:var(--ink2)}
+.pw td small{font-size:11.5px;margin-top:2px}
+.pw td i{font-style:normal;color:var(--ink3)}
+.pw td.ps{font-size:13px;line-height:18px}
+.pw table{transition:opacity .22s ease}
+.pw.out table{opacity:0;transition:opacity .13s ease}
+.ml.it{font-style:italic}
+td.calc .n{font-style:italic;color:var(--ink2)}
+.tile.plan{cursor:default}
 .tw td.pc{cursor:pointer}
 .ph{flex:none;width:40px;height:40px;border-radius:10px;background:var(--brand-bg);overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
@@ -229,7 +238,7 @@ html.fson{overflow:hidden}
       <div class="seg" role="group" aria-label="Строк у раскрытого товара"><button type="button" id="sw-rows-4" data-k="rows" data-v="4">4</button><button type="button" id="sw-rows-6" data-k="rows" data-v="6">6</button><button type="button" id="sw-rows-17" data-k="rows" data-v="17">Как в прототипе, 17</button></div>
       <i id="rows-note"></i></div>
     <div class="grp"><span>План</span>
-      <div class="seg" role="group" aria-label="План"><button type="button" id="sw-plan-row" data-k="plan" data-v="row">Строкой под заказами</button><button type="button" id="sw-plan-col" data-k="plan" data-v="col">Узким столбцом</button><button type="button" id="sw-plan-off" data-k="plan" data-v="off">Скрыт</button></div></div>
+      <div class="seg" role="group" aria-label="План"><button type="button" id="sw-plan-row" data-k="plan" data-v="row">Строкой под показателем</button><button type="button" id="sw-plan-col" data-k="plan" data-v="col">Узким столбцом</button><button type="button" id="sw-plan-off" data-k="plan" data-v="off">Скрыт</button></div></div>
     <div class="grp"><span>Столбец «Сегодня»</span>
       <div class="seg" role="group" aria-label="Столбец «Сегодня»"><button type="button" id="sw-today-0" data-k="today" data-v="0">Выключен</button><button type="button" id="sw-today-1" data-k="today" data-v="1">Включён</button></div></div>
     <div class="grp"><span>Строка «Что меняли»</span>
@@ -281,7 +290,7 @@ html.fson{overflow:hidden}
             </section>
           </div>
           <div class="view" id="view-plan">
-            <div class="row"><p class="intro">План задаёте вы, по товару на месяц. Без плана таблица работает, только слово „Ниже плана“ не появляется</p></div>
+            <div class="row"><p class="intro">План задаёте вы: по товару на месяц, в штуках, рублях или по прибыли. По дням он раскладывается сам. Без плана таблица работает, только слово „Ниже плана“ не появляется</p><div class="seg soft" id="pm-seg" role="group" aria-label="Месяц плана"><button type="button" id="pm-0" data-pm="0">Декабрь 2026</button><button type="button" id="pm-1" data-pm="1">Январь 2027</button></div></div>
             <section class="card" aria-label="План заказов по месяцам">
               <div class="pw" id="pw"><table id="pt"></table></div>
               <div class="foot"><span id="plan-note"></span><span class="sp"></span><button type="button" class="btn s" id="btn-to-ind">К показателям</button></div>
@@ -291,7 +300,7 @@ html.fson{overflow:hidden}
       </main>
 
       <aside class="dr" id="dr-view" aria-label="Настроить вид">
-        <div class="dr-h"><h2>Настроить вид</h2><p>Плитки это строки раскрытого товара. Перетащите плитку на новое место, порядок в таблице поменяется сразу. Заказы стоят первыми: это строка самого товара.</p></div>
+        <div class="dr-h"><h2>Настроить вид</h2><p>Плитки это строки раскрытого товара. Перетащите плитку на новое место, порядок в таблице поменяется сразу. Заказы стоят первыми: это строка самого товара. Плитка «План» включает план у показателей, для которых он задан.</p></div>
         <div class="dr-b">
           <div class="grp" style="margin-bottom:18px"><span>Фото товара</span><div class="seg soft" id="ph-seg" role="group" aria-label="Размер фото товара"><button type="button" id="ph-0" data-ph="0">Нет</button><button type="button" id="ph-40" data-ph="40">40</button><button type="button" id="ph-64" data-ph="64">64</button></div></div>
           <div class="tiles" id="tiles"></div>
@@ -344,7 +353,7 @@ function def(g,id,n,u,a,o){o=o||{};o.n=n;o.u=u;o.a=a;o.g=G[g];M[id]=o}
 function ratio(num,den,k,d){return{num:num,den:den,k:k,d:d||0}}
 var NA={na:'Нет в данных'},PAID={na:'Нужна платная подписка площадки'};
 def(0,'orders','Заказы','шт','sum',{sub:['ordersAd','ordersOrg']});
-def(0,'plan','План заказов','шт','plan');
+def(0,'plan','План','шт','plan');
 def(0,'revenue','Заказы в рублях','₽','sum');
 def(0,'buyouts','Выкупы','шт','sum');
 def(0,'buyoutsRub','Выкупы в рублях','₽','sum');
@@ -406,7 +415,7 @@ def(7,'reviews','Новые отзывы','шт','sum');
   M[x[0]+'Ad']={n:'из рекламы',full:x[1]+' из рекламы',u:'шт',a:'sum',par:x[0]};
   M[x[0]+'Org']={n:'органика',full:x[1]+', органика',u:'шт',a:'sum',par:x[0]}});
 function mname(mid){return M[mid].full||M[mid].n}
-function label(mid){return mname(mid)+', '+M[mid].u}
+function label(mid){return mid==='plan'?'План':mname(mid)+', '+M[mid].u}
 
 /* выдуманные товары и числа */
 var PRODUCTS=[
@@ -430,8 +439,8 @@ function gen(p,idx){
     if(!p.issue&&di===dip)f=.84;
     if(p.issue==='orders'&&di>=23)f*=.72;
     var orders=Math.max(1,Math.round(dem*f*(di===HIST?.56:1)));
-    var views=Math.round(orders/(p.cr*(.92+r()*.16)));
-    var carts=Math.max(orders,Math.round(views*p.cart*(.92+r()*.16)));
+    var views=Math.round(orders/(p.cr*(.95+r()*.1)));
+    var carts=Math.max(orders,Math.round(views*p.cart*(.96+r()*.08)));
     var hot=p.issue==='drr'&&di>=22;
     var clicks=Math.round(views*p.ad*(.9+r()*.2)*(hot?1.5:1));
     var imps=Math.round(clicks/(.04*(.9+r()*.2)));
@@ -463,17 +472,34 @@ PRODUCTS.forEach(function(p,i){B[p.id]=gen(p,i)});
 B.all={};Object.keys(B.p1).forEach(function(k){B.all[k]=[];for(var di=0;di<=HIST;di++){var t=0;PRODUCTS.forEach(function(p){t+=B[p.id][k][di]||0});B.all[k].push(t)}});
 var EVENTS={18:['цена'],22:['реклама','поставка'],25:['фото']};
 
-/* план: товар на месяц, из него план на день */
-var MONTHS=[{k:'2026-12',n:'Декабрь 2026',days:31},{k:'2027-01',n:'Январь 2027',days:31}];
-var PLAN={};
-PRODUCTS.forEach(function(p,i){var m=Math.round(p.base*31/10)*10;PLAN[p.id]={};PLAN[p.id][MONTHS[0].k]=p.noPlan?null:m;PLAN[p.id][MONTHS[1].k]=!p.noPlan&&i<4?Math.round(m*1.05/10)*10:null});
-function planDay(pid,di){
-  if(pid==='all'){var t=0,any=false;PRODUCTS.forEach(function(p){var x=planDay(p.id,di);if(x!=null){t+=x;any=true}});return any?t:null}
-  var d=dateOf(di),mo=d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)===MONTHS[1].k?MONTHS[1]:MONTHS[0],v=PLAN[pid][mo.k];
-  return v?v/mo.days:null}
+/* план: товар на месяц в штуках, рублях и по прибыли; по дням раскладывается по недельной форме продаж */
+var MONTHS=[{k:'2026-12',n:'Декабрь 2026',g:'декабрь',y:2026,m:11,days:31},{k:'2027-01',n:'Январь 2027',g:'январь',y:2027,m:0,days:31}];
+function wday(d){var w=d.getUTCDay();return w===0||w===6?1.14:1}
+MONTHS.forEach(function(mo){mo.w=0;for(var d=1;d<=mo.days;d++)mo.w+=wday(new Date(Date.UTC(mo.y,mo.m,d)))});
+var PLAN={},AP={},CO={},CV={},PK={orders:'q',revenue:'r',profit:'p'},PLN={orders:1,revenue:1,profit:1,views:1,carts:1};
+function tot(pid,k){var t=0;for(var i=0;i<HIST;i++)t+=B[pid][k][i];return t}
+PRODUCTS.forEach(function(p,i){
+  AP[p.id]=tot(p.id,'revenue')/tot(p.id,'orders');CO[p.id]=tot(p.id,'orders')/tot(p.id,'carts');CV[p.id]=tot(p.id,'carts')/tot(p.id,'views');
+  var d={q:null,r:null,p:null},j={q:null,r:null,p:null},q=Math.round(p.base*31/10)*10,r=Math.round(p.base*31*p.price/10000)*10000;
+  if(p.issue==='orders')q=Math.round(q*1.06/10)*10;
+  if(!p.noPlan){if(i===3)d.r=r;else d.q=q;if(i===4)d.r=r;if(i<5)d.p=Math.round(p.base*32*(p.unit-p.ad*p.cpc/p.cr)*.9/1000)*1000;if(i<3)j.q=Math.round(q*1.05/10)*10}
+  PLAN[p.id]={};PLAN[p.id][MONTHS[0].k]=d;PLAN[p.id][MONTHS[1].k]=j});
+function planM(pid,mid,mo){var x=PLAN[pid][mo.k],q=x.q!=null?x.q:x.r!=null?x.r/AP[pid]:null;
+  if(mid==='orders')return q;
+  if(mid==='revenue')return x.r!=null?x.r:x.q!=null?x.q*AP[pid]:null;
+  if(mid==='profit')return x.p;
+  if(mid==='carts')return q==null?null:q/CO[pid];
+  if(mid==='views')return q==null?null:q/CO[pid]/CV[pid];
+  return null}
+function planDay(pid,mid,di){
+  if(!PLN[mid])return null;
+  if(pid==='all'){var t=0,any=false;PRODUCTS.forEach(function(p){var x=planDay(p.id,mid,di);if(x!=null){t+=x;any=true}});return any?t:null}
+  var d=dateOf(di),mo=d.getUTCFullYear()===MONTHS[1].y&&d.getUTCMonth()===MONTHS[1].m?MONTHS[1]:MONTHS[0],v=planM(pid,mid,mo);
+  return v==null?null:v*wday(d)/mo.w}
+function planSum(pid,mid,from,to){var t=0,v;for(var i=from;i<=to;i++){v=planDay(pid,mid,i);if(v==null)return null;t+=v}return t}
 
 function val(pid,mid,di){var m=M[mid],b=B[pid];
-  if(m.a==='plan')return planDay(pid,di);
+  if(m.a==='plan')return null;
   if(m.a==='ratio'){var den=b[m.den][di];return den?b[m.num][di]/den*m.k:null}
   return b[mid]?b[mid][di]:null}
 function agg(pid,mid,from,to){var m=M[mid],b=B[pid],i,x=0,y=0,v;
@@ -485,10 +511,11 @@ function fmt(v,d){if(v==null||isNaN(v))return'';var a=Math.abs(v).toFixed(d||0),
   return(neg?MINUS:'')+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,NB)+(p[1]?','+p[1]:'')}
 function raw(v,d){if(v==null||isNaN(v))return'';var n=parseFloat(v.toFixed(d||0));if(n===0)n=0;return String(n).replace('.',',')}
 function signed(x,d){var a=Math.abs(x).toFixed(d);if(parseFloat(a)===0)return fmt(0,d);return(x>0?'+':MINUS)+fmt(Math.abs(x),d)}
-function st(pid,mid,di){var v=val(pid,mid,di);if(v==null)return null;
-  if(mid==='profit'){if(di>=HIST-2)return{w:'Оценка',bad:false};return v<0?{w:'Убыток',bad:true}:null}
+function below(pid,mid,di,v){var pl=planDay(pid,mid,di);return pl!=null&&v<pl*.9}
+function st(pid,mid,di){var v=val(pid,mid,di),low={w:'Ниже плана',bad:true};if(v==null)return null;
+  if(mid==='profit'){if(di>=HIST-2)return{w:'Оценка',bad:false};if(v<0)return{w:'Убыток',bad:true};return below(pid,mid,di,v)?low:null}
   if(di>=HIST)return null;
-  if(mid==='orders'){var pl=planDay(pid,di);return pl&&v<pl*.9?{w:'Ниже плана',bad:true}:null}
+  if(PLN[mid])return below(pid,mid,di,v)?low:null;
   if(mid==='drr')return v>15?{w:'Выше порога',bad:true}:null;
   if(mid==='stockDays')return v<7?{w:'Мало',bad:true}:null;
   return null}
@@ -505,10 +532,10 @@ var VIEWS=[
 {id:'stock',n:'Остатки',rows:['orders','stockDays','stock','stockMp','stockOwn','toBuyer','fromBuyer','lost']},
 {id:'money',n:'Деньги',rows:['orders','profit','buyoutsRub','profitBA','adSpend','commission','logistics','cost','margin']}];
 var LABV={4:'utro',6:'utro6',17:'main'};
-var S={rows:[],subs:{},plan:'row',lastPlan:'row',today:true,changes:false,days:7,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:40,full:false};
+var S={rows:[],subs:{},plan:'row',lastPlan:'row',today:true,changes:false,days:7,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:40,full:false,pm:0};
 try{if(localStorage.getItem('rnp-today')==='0')S.today=false}catch(e){}
 function setView(id){var v=VIEWS.filter(function(x){return x.id===id})[0];if(!v)return;
-  S.rows=v.rows.slice();if(S.plan!=='off')S.rows.splice(1,0,'plan');S.subs={};(v.subs||[]).forEach(function(k){S.subs[k]=true})}
+  S.rows=v.rows.slice();S.subs={};(v.subs||[]).forEach(function(k){S.subs[k]=true})}
 function curView(){var x=S.rows.filter(function(id){return id!=='plan'}).join();for(var i=0;i<VIEWS.length;i++)if(VIEWS[i].rows.join()===x)return VIEWS[i].id;return''}
 setView('utro');
 var cols=[],vis=[],W={c0:248,period:96,plan:86,day:81};
@@ -522,16 +549,16 @@ function build(){
     vis.push({pid:p.id,mid:'orders',k:'p'});
     if(!S.open[p.id])return;
     S.rows.forEach(function(mid){
-      if(mid==='plan'&&S.plan!=='row')return;
       if(mid!=='orders')vis.push({pid:p.id,mid:mid,k:'m'});
+      if(S.plan==='row'&&PLN[mid]&&(mid==='orders'||planM(p.id,mid,MONTHS[0])!=null))vis.push({pid:p.id,mid:mid,k:'m',plan:true});
       if(M[mid].sub&&S.subs[mid])M[mid].sub.forEach(function(x){vis.push({pid:p.id,mid:x,k:'m',sub:true})})});
   });
 }
-function nk(row,c){return row.pid+'|'+row.mid+'|'+c.t+'|'+(c.di==null?'':c.di)}
-function cellVal(row,c){
-  if(c.t==='period')return agg(row.pid,row.mid,HIST-S.days,HIST-1);
-  if(c.t==='plan'){if(row.mid!=='orders')return null;var a=agg(row.pid,'plan',HIST-S.days,HIST-1);return a==null?null:a/S.days}
-  return val(row.pid,row.mid,c.di)}
+function nk(row,c){return row.pid+'|'+row.mid+(row.plan?'|P':'')+'|'+c.t+'|'+(c.di==null?'':c.di)}
+function cellVal(row,c){var a=HIST-S.days,b=HIST-1,s;
+  if(c.t==='plan'){if(row.plan)return null;s=planSum(row.pid,row.mid,a,b);return s==null?null:s/S.days}
+  if(c.t==='period')return row.plan?planSum(row.pid,row.mid,a,b):agg(row.pid,row.mid,a,b);
+  return row.plan?planDay(row.pid,row.mid,c.di):val(row.pid,row.mid,c.di)}
 function chg(pid,mid){var m=M[mid];if(m.a==='last'||m.a==='plan')return'';var n=S.days,c=agg(pid,mid,HIST-n,HIST-1),p=agg(pid,mid,HIST-2*n,HIST-n-1);
   if(c==null||p==null)return'';if(m.u==='%')return signed(c-p,1)+NB+'п.п.';if(!p)return'';return signed((c-p)/Math.abs(p)*100,0)+'%'}
 
@@ -554,6 +581,8 @@ function photo(p){if(!S.photo)return'';
 function firstCell(row,r){
   var a='<td class="c0" data-r0="'+r+'">';
   if(row.k==='m'){var m=M[row.mid],lb=esc(label(row.mid));
+    if(row.plan){var cp=row.mid==='views'||row.mid==='carts';
+      return a+'<span class="ml sb'+(cp?' it':'')+'" data-rowsel="'+r+'" title="План: '+lb+(cp?'. Расчётный: от плана заказов по конверсиям товара за 4 недели':'')+'">'+(cp?'План расчётный':'План на день')+'</span></td>'}
     if(row.sub)return a+'<span class="ml sb" data-rowsel="'+r+'" title="'+lb+'">'+m.n+'</span></td>';
     return a+'<div class="mr">'+(m.sub?subArrow(row.mid,!!S.subs[row.mid]):'<span class="sa none"></span>')+'<span class="ml" data-rowsel="'+r+'" title="'+lb+'">'+lb+'</span></div></td>'}
   if(row.k==='s')return a+'<div class="fx"><span class="tg none"></span>'+photo(null)+'<div class="pn"><div class="l1"><span class="nm">Магазин целиком</span></div><div class="sk"><span>'+PRODUCTS.length+' товаров, Заказы, шт</span></div></div></div></td>';
@@ -562,14 +591,14 @@ function firstCell(row,r){
     '<div class="pn"><div class="l1"><span class="nm" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+(s?'<button type="button" class="st" data-w="'+p.id+'|'+s.mid+'|'+s.di+'">'+s.w+'</button>':'')+
     '</div><div class="sk"><span>'+p.sku+', Заказы, шт</span>'+subArrow('orders',open&&!!S.subs.orders)+'</div></div></div></td>'}
 function cell(r,ci){
-  var row=vis[r],c=cols[ci],d=M[row.mid].d||0,cls='v',w='',ex='',v=cellVal(row,c),n=fmt(v,c.t==='plan'?0:d);
-  if(row.pid!=='all'&&(row.mid==='plan'||(c.t==='plan'&&row.mid==='orders'))){
-    if(v!=null){cls+=' plk';ex=' data-plan="'+row.pid+'" title="Изменить план"'}
-    else if(c.t==='period'||c.t==='plan')n='<button type="button" class="lnk" data-plan="'+row.pid+'">Задать план</button>'}
-  if(c.t==='period'){var x=chg(row.pid,row.mid);if(x)w='<span class="w">'+x+'</span>'}
+  var row=vis[r],c=cols[ci],isP=!!row.plan||c.t==='plan',d=isP?0:(M[row.mid].d||0),cls='v',w='',ex='',v=cellVal(row,c),n=fmt(v,d);
+  if(isP&&row.pid!=='all'){var cp=row.mid==='views'||row.mid==='carts';
+    if(v!=null){cls+=' plk'+(cp?' calc':'');ex=' data-plan="'+row.pid+'" data-pf="'+(PK[row.mid]||'q')+'" title="'+(cp?'Расчётный план, считается от плана заказов. ':'')+'Изменить план"'}
+    else if(row.mid==='orders'&&(c.t==='period'||c.t==='plan'))n='<button type="button" class="lnk" data-plan="'+row.pid+'" data-pf="q">Задать план</button>'}
+  if(c.t==='period'){var x=row.plan?'':chg(row.pid,row.mid);if(x)w='<span class="w">'+x+'</span>'}
   else if(c.t==='plan')cls+=' plc';
   else{if(c.t==='today')cls+=' tdy';
-    var s=row.mid==='plan'?null:st(row.pid,row.mid,c.di);
+    var s=row.plan?null:st(row.pid,row.mid,c.di);
     if(s&&s.bad){cls+=' bad';w='<button type="button" class="w why" data-w="'+row.pid+'|'+row.mid+'|'+c.di+'">'+s.w+'</button>'}
     else if(s)w='<span class="w">'+s.w+'</span>'}
   if(S.notes[nk(row,c)])cls+=' nt';
@@ -585,7 +614,7 @@ function render(){
   h+='</thead><tbody>';
   vis.forEach(function(row,r){
     var fresh=row.k==='m'&&(S.fresh===row.pid||(row.sub&&S.freshSub===M[row.mid].par));
-    h+='<tr class="'+(row.k==='m'?'m':'p')+(row.mid==='plan'?' pl':'')+(fresh?' in':'')+'">'+firstCell(row,r);
+    h+='<tr class="'+(row.k==='m'?'m':'p')+(row.plan?' pl':'')+(fresh?' in':'')+'">'+firstCell(row,r);
     for(i=0;i<cols.length;i++)h+=cell(r,i);
     h+='<td class="fill"></td></tr>'});
   if(vis.length===1)h+='<tr class="m"><td class="c0"><span class="ml sb">Отклонений за вчера нет</span></td><td colspan="'+(cols.length+1)+'"></td></tr>';
@@ -598,7 +627,7 @@ function selRect(){if(!S.sel)return null;var a=S.sel.a,b=S.sel.b;return{r1:Math.
 function applySel(){
   var q=selRect(),pids={},mids={},r,nd=0,rest=[];
   if(q&&(q.r2>=vis.length||q.c2>=cols.length)){S.sel=null;q=null}
-  if(q){for(r=q.r1;r<=q.r2;r++){pids[vis[r].pid]=1;mids[vis[r].mid]=1}}
+  if(q){for(r=q.r1;r<=q.r2;r++){pids[vis[r].pid]=1;mids[vis[r].mid+(vis[r].plan?'#':'')]=1}}
   tb.querySelectorAll('td.v').forEach(function(td){var r=+td.dataset.r,c=+td.dataset.c,on=!!q&&r>=q.r1&&r<=q.r2&&c>=q.c1&&c<=q.c2,l=td.classList;
     l.toggle('sel',on);l.toggle('et',on&&r===q.r1);l.toggle('eb',on&&r===q.r2);l.toggle('el',on&&c===q.c1);l.toggle('er',on&&c===q.c2)});
   tb.querySelectorAll('th[data-hc]').forEach(function(th){var c=+th.dataset.hc;th.classList.toggle('hs',!!q&&c>=q.c1&&c<=q.c2)});
@@ -619,8 +648,8 @@ function copyText(){
   var q=selRect();if(!q)return null;var head=['Артикул','Товар','Показатель','Единица'],L=[],nd=0,r,c;
   for(c=q.c1;c<=q.c2;c++){var col=cols[c];if(col.t==='period')head.push('За период');else if(col.t==='plan')head.push('План в день');else{head.push(dFull(col.di));nd++}}
   L.push(head.join('\t'));
-  for(r=q.r1;r<=q.r2;r++){var row=vis[r],p=P[row.pid],m=M[row.mid],line=[p?p.sku:'',safeName(p?p.name:'Магазин целиком'),mname(row.mid),m.u];
-    for(c=q.c1;c<=q.c2;c++)line.push(raw(cellVal(row,cols[c]),cols[c].t==='plan'?0:(m.d||0)));
+  for(r=q.r1;r<=q.r2;r++){var row=vis[r],p=P[row.pid],m=M[row.mid],line=[p?p.sku:'',safeName(p?p.name:'Магазин целиком'),(row.plan?'План: ':'')+mname(row.mid),m.u];
+    for(c=q.c1;c<=q.c2;c++)line.push(raw(cellVal(row,cols[c]),row.plan||cols[c].t==='plan'?0:(m.d||0)));
     L.push(line.join('\t'))}
   return{text:L.join('\n'),rows:q.r2-q.r1+1,days:nd}}
 function copied(t){toast('Скопировано: '+t.rows+' '+plural(t.rows,['строка','строки','строк'])+', '+t.days+' '+plural(t.days,['день','дня','дней']))}
@@ -657,7 +686,7 @@ function toggleSub(mid,pc){
 tb.addEventListener('click',function(e){
   var w=e.target.closest('[data-w]');if(w){openWhy(w.dataset.w);return}
   var sa=e.target.closest('[data-sub]');if(sa){toggleSub(sa.dataset.sub,sa.closest('td.pc'));return}
-  var pl=e.target.closest('[data-plan]');if(pl&&!e.altKey&&!e.shiftKey){showTab('plan',pl.dataset.plan);return}
+  var pl=e.target.closest('[data-plan]');if(pl&&!e.altKey&&!e.shiftKey){showTab('plan',pl.dataset.plan,pl.dataset.pf);return}
   var pc=e.target.closest('td.pc');
   if(pc){var pid=pc.dataset.pid;S.open[pid]=!S.open[pid];S.fresh=S.open[pid]?pid:null;S.sel=null;render();return}
   var td=e.target.closest('td.v');if(td&&e.altKey){e.preventDefault();openPop(td)}
@@ -672,9 +701,9 @@ function dayLabel(c){return c.t==='period'?'итог за '+S.days+' дней':c
 function popTab(t){['q','n'].forEach(function(k){$('tab-'+k).setAttribute('aria-pressed',String(k===t));$('pane-'+k).classList.toggle('on',k===t)})}
 function focusTa(t){setTimeout(function(){try{$('ta-'+t).focus({preventScroll:true})}catch(e){}},40)}
 function openPop(td){
-  var row=vis[+td.dataset.r],c=cols[+td.dataset.c],v=cellVal(row,c),num=fmt(v,c.t==='plan'?0:(M[row.mid].d||0));
+  var row=vis[+td.dataset.r],c=cols[+td.dataset.c],v=cellVal(row,c),num=fmt(v,row.plan||c.t==='plan'?0:(M[row.mid].d||0));
   popCell={td:td,key:nk(row,c)};
-  $('pop-c').innerHTML='<b>'+esc(P[row.pid]?P[row.pid].name:'Магазин целиком')+'</b>, '+esc(mname(row.mid))+', '+dayLabel(c)+', <b>'+(num?esc(withUnit(row.mid,num)):'числа нет')+'</b>';
+  $('pop-c').innerHTML='<b>'+esc(P[row.pid]?P[row.pid].name:'Магазин целиком')+'</b>, '+esc((row.plan?'План: ':'')+mname(row.mid))+', '+dayLabel(c)+', <b>'+(num?esc(withUnit(row.mid,num)):'числа нет')+'</b>';
   var note=S.notes[popCell.key]||'';$('ta-n').value=note;$('ta-q').value='';popTab(note?'n':'q');
   var rc=td.getBoundingClientRect(),pw=320,ph=pop.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
   var x=rc.right+8;if(x+pw>vw-8)x=rc.left-pw-8;if(x<8)x=8;
@@ -701,7 +730,7 @@ window.addEventListener('resize',closePop);
 var drWhy=$('dr-why'),drView=$('dr-view');
 function openWhy(key){
   var k=key.split('|'),pid=k[0],mid=k[1],di=+k[2],rows=[['Товар',P[pid]?P[pid].name:'Магазин целиком'],['День',dFull(di)],['Показатель',label(mid)],['Значение',withUnit(mid,fmt(val(pid,mid,di),M[mid].d||0))]];
-  if(mid==='orders')rows.push(['План на день',withUnit('plan',fmt(planDay(pid,di),0))]);
+  var pl=planDay(pid,mid,di);if(pl!=null)rows.push(['План на день',withUnit(mid,fmt(pl,0))]);
   if(mid==='drr')rows.push(['Порог вида','15%']);
   if(mid==='stockDays')rows.push(['Порог вида','7'+NB+'дней']);
   $('why-kv').innerHTML=rows.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
@@ -715,12 +744,13 @@ document.addEventListener('mousedown',function(e){
 /* настройка вида плитками */
 var tilesEl=$('tiles'),tileEls={},TW=112,TH=100,GAP=14,drag=null;
 function tpos(i){return{x:(i%3)*(TW+GAP),y:Math.floor(i/3)*(TH+GAP)}}
+function tileOrder(){var o=S.rows.slice();if(S.plan!=='off')o.splice(1,0,'plan');return o}
 function tileNote(id){return id==='plan'?(S.plan==='col'?'столбцом':'строкой'):M[id].g}
 function layoutTiles(order,skip){
   order.concat(['add']).forEach(function(id,i){var el=tileEls[id];if(!el||id===skip)return;var p=tpos(i);el.style.transform='translate('+p.x+'px,'+p.y+'px)'});
   tilesEl.style.height=(Math.ceil((order.length+1)/3)*(TH+GAP)-GAP)+'px'}
 function renderTiles(){
-  var want=S.rows.concat(['add']);
+  var want=tileOrder().concat(['add']);
   Object.keys(tileEls).forEach(function(id){if(want.indexOf(id)<0){var el=tileEls[id];delete tileEls[id];el.classList.add('new');setTimeout(function(){el.remove()},180)}});
   want.forEach(function(id,i){
     var el=tileEls[id];
@@ -733,17 +763,16 @@ function renderTiles(){
     tilesEl.appendChild(el);tileEls[id]=el;
     requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('new')})});
   });
-  layoutTiles(S.rows);renderCat();
+  layoutTiles(tileOrder());renderCat();
 }
 function renderCat(){
   var h='<h3>Каталог показателей</h3><p class="cap" style="margin:0">Нажмите на показатель, и он станет плиткой в конце вида. Серые пока недоступны.</p>';
   G.forEach(function(g){h+='<h4>'+g+(g==='Поиск'?', нужна платная подписка площадки':'')+'</h4><div class="cat-g">';
-    Object.keys(M).forEach(function(id){var m=M[id];if(m.g!==g)return;var on=S.rows.indexOf(id)>=0;
+    Object.keys(M).forEach(function(id){var m=M[id];if(m.g!==g)return;var on=id==='plan'?S.plan!=='off':S.rows.indexOf(id)>=0;
       h+='<button type="button" class="ci" data-add="'+id+'"'+(m.na?' disabled title="'+m.na+'"':on?' disabled title="Уже в виде"':'')+'>'+esc(label(id))+'</button>'});
     h+='</div>'});
   $('cat').innerHTML=h}
-function setPlan(mode){S.plan=mode;var i=S.rows.indexOf('plan');
-  if(mode==='off'){if(i>=0)S.rows.splice(i,1)}else{S.lastPlan=mode;if(i<0)S.rows.splice(1,0,'plan')}}
+function setPlan(mode){S.plan=mode;if(mode!=='off')S.lastPlan=mode}
 function setToday(v){S.today=v;try{localStorage.setItem('rnp-today',v?'1':'0')}catch(e){}}
 function afterView(){S.sel=null;syncUI();renderTiles();render()}
 function openView(){closeWhy();drView.classList.add('on');$('btn-view').setAttribute('aria-expanded','true')}
@@ -761,52 +790,66 @@ tilesEl.addEventListener('click',function(e){
   if(e.target.closest('.add')){S.cat=!S.cat;$('cat').hidden=!S.cat}});
 tilesEl.addEventListener('pointerdown',function(e){
   var t=e.target.closest('.tile');if(!t||e.target.closest('.rm,.sg')||drag)return;
-  var id=t.dataset.id;if(id==='orders'||id==='add'||(e.pointerType==='mouse'&&e.button!==0))return;
-  var p=tpos(S.rows.indexOf(id));
-  drag={id:id,el:t,pid:e.pointerId,sx:e.clientX,sy:e.clientY,ox:p.x,oy:p.y,moved:false,order:S.rows.slice()};
+  var id=t.dataset.id;if(id==='orders'||id==='plan'||id==='add'||(e.pointerType==='mouse'&&e.button!==0))return;
+  var o=tileOrder(),p=tpos(o.indexOf(id));
+  drag={id:id,el:t,pid:e.pointerId,sx:e.clientX,sy:e.clientY,ox:p.x,oy:p.y,moved:false,order:o,lock:S.plan!=='off'?2:1};
   try{t.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
 tilesEl.addEventListener('pointermove',function(e){
   if(!drag||e.pointerId!==drag.pid)return;var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
   if(!drag.moved){if(Math.abs(dx)+Math.abs(dy)<5)return;drag.moved=true;drag.el.classList.add('drag')}
   var x=drag.ox+dx,y=drag.oy+dy;drag.el.style.transform='translate('+x+'px,'+y+'px) scale(1.05)';
   var col=Math.max(0,Math.min(2,Math.round(x/(TW+GAP)))),row=Math.max(0,Math.round(y/(TH+GAP)));
-  var idx=Math.max(1,Math.min(drag.order.length-1,row*3+col)),cur=drag.order.indexOf(drag.id);
+  var idx=Math.max(drag.lock,Math.min(drag.order.length-1,row*3+col)),cur=drag.order.indexOf(drag.id);
   if(idx!==cur){drag.order.splice(cur,1);drag.order.splice(idx,0,drag.id);layoutTiles(drag.order,drag.id)}});
 function endDrag(e){
   if(!drag||(e&&e.pointerId!==drag.pid))return;var d=drag;drag=null;d.el.classList.remove('drag');
-  if(d.moved){S.rows=d.order;afterView()}else layoutTiles(S.rows)}
+  if(d.moved){S.rows=d.order.filter(function(x){return x!=='plan'});afterView()}else layoutTiles(tileOrder())}
 tilesEl.addEventListener('pointerup',endDrag);tilesEl.addEventListener('pointercancel',endDrag);tilesEl.addEventListener('lostpointercapture',endDrag);
 
 /* раздел «План» */
-var hlT=0;
-function planCells(pid){MONTHS.forEach(function(m,i){var v=PLAN[pid][m.k],el=$('pday-'+pid+'-'+i);el.textContent=v?fmt(v/m.days,0):'не задан';el.className=v?'':'no'})}
-function planNote(){var n=PRODUCTS.filter(function(p){return!PLAN[p.id][MONTHS[0].k]}).length;
-  $('plan-note').textContent=n?'План на декабрь не задан у '+n+' '+plural(n,['товара','товаров','товаров']):'План на декабрь задан у всех товаров'}
+var hlT=0,M0=HIST-dateOf(HIST-1).getUTCDate(),WEL=0,PF=[['q','orders','шт'],['r','revenue','₽'],['p','profit','₽ прибыли']];
+(function(){for(var i=M0;i<HIST;i++)WEL+=wday(dateOf(i))})();
+function lastYear(p,i,f){var q=Math.round(p.base*31*(.72+i%4*.04)*(S.pm?.8:1)/10)*10;
+  return f==='q'?fmt(q,0)+NB+'шт':fmt((f==='r'?q*p.price:q*(p.unit-p.ad*p.cpc/p.cr)*.9)/1000,0)+NB+'тыс'+NB+'₽'}
+function planRow(pid,full){
+  var mo=MONTHS[S.pm],x=PLAN[pid][mo.k],cur=S.pm===0,a=[],e=[],g=[];
+  PF.forEach(function(t){
+    var inp=$('pl-'+pid+'-'+t[0]),pm=planM(pid,t[1],mo),calc=x[t[0]]==null&&pm!=null;
+    if(full)inp.value=x[t[0]]!=null?fmt(x[t[0]],0):'';
+    inp.placeholder=calc?fmt(pm,0):'не задан';inp.classList.toggle('calc',calc);
+    if(!cur)return;
+    var fact=agg(pid,t[1],M0,HIST-1),pl=planSum(pid,t[1],M0,HIST-1);
+    a.push(fmt(fact,0)+NB+t[2]);e.push(pl?fmt(fact/pl*100,0)+'%':'<i>нет плана</i>');g.push(pl?fmt(fact*mo.w/WEL,0)+NB+t[2]:NB)});
+  $('pf-'+pid).innerHTML=cur?a.join('<br>'):'<i>месяц не начался</i>';$('pe-'+pid).innerHTML=e.join('<br>');$('pg-'+pid).innerHTML=g.join('<br>')}
+function planNote(){var mo=MONTHS[S.pm],n=PRODUCTS.filter(function(p){return planM(p.id,'orders',mo)==null}).length;
+  $('plan-note').textContent=n?'План на '+mo.g+' не задан у '+n+' '+plural(n,['товара','товаров','товаров']):'План на '+mo.g+' задан у всех товаров'}
 function renderPlan(){
-  var h='<thead><tr><th><b>Товар</b>артикул</th><th><b>Сейчас в день</b>заказов, среднее за 14 дней</th>';
-  MONTHS.forEach(function(m){h+='<th><b>'+m.n+'</b>план на месяц, шт</th><th><b>В день</b>'+m.n.split(' ')[0].toLowerCase()+', шт</th>'});
-  h+='</tr></thead><tbody>';
-  PRODUCTS.forEach(function(p){
-    h+='<tr id="plr-'+p.id+'"><td><b>'+esc(p.name)+'</b><small>'+p.sku+'</small></td><td>'+fmt(agg(p.id,'orders',HIST-14,HIST-1)/14,0)+'</td>';
-    MONTHS.forEach(function(m,i){var v=PLAN[p.id][m.k];
-      h+='<td><input type="text" inputmode="numeric" autocomplete="off" id="pl-'+p.id+'-'+i+'" data-pid="'+p.id+'" data-m="'+i+'" value="'+(v?fmt(v,0):'')+'" placeholder="не задан" aria-label="План заказов на месяц, штук: '+esc(p.name)+', '+m.n+'"></td><td id="pday-'+p.id+'-'+i+'"></td>'});
-    h+='</tr>'});
-  $('pt').innerHTML=h+'</tbody>';PRODUCTS.forEach(function(p){planCells(p.id)});planNote()}
+  var mo=MONTHS[S.pm],cur=S.pm===0,h='<thead><tr><th><b>Товар</b>артикул</th><th><b>Заказы, шт</b>план на '+mo.g+'</th><th><b>Заказы, ₽</b>план на '+mo.g+'</th><th><b>Прибыль, ₽</b>после налога</th>'+
+    '<th><b>Факт</b>'+(cur?'с 1 по '+dateOf(HIST-1).getUTCDate()+' декабря':'пока нет')+'</th><th><b>Выполнение</b>на дату</th><th><b>Прогноз</b>к концу месяца</th></tr></thead><tbody>';
+  PRODUCTS.forEach(function(p,i){
+    h+='<tr id="plr-'+p.id+'"><td><b>'+esc(p.name)+'</b><small>'+p.sku+'</small></td>';
+    PF.forEach(function(t){var f=t[0];
+      h+='<td><input type="text" inputmode="numeric" autocomplete="off" id="pl-'+p.id+'-'+f+'" data-pid="'+p.id+'" data-f="'+f+'" aria-label="План на месяц, '+(f==='q'?'заказы в штуках':f==='r'?'заказы в рублях':'прибыль в рублях')+': '+esc(p.name)+'"><small>прошлый '+mo.g+' '+lastYear(p,i,f)+'</small></td>'});
+    h+='<td class="ps" id="pf-'+p.id+'"></td><td class="ps" id="pe-'+p.id+'"></td><td class="ps" id="pg-'+p.id+'"></td></tr>'});
+  $('pt').innerHTML=h+'</tbody>';PRODUCTS.forEach(function(p){planRow(p.id,true)});planNote()}
 $('pt').addEventListener('input',function(e){
-  var el=e.target;if(el.tagName!=='INPUT')return;var dg=el.value.replace(/\D/g,'').slice(0,6);if(el.value!==dg)el.value=dg;
-  PLAN[el.dataset.pid][MONTHS[+el.dataset.m].k]=dg?parseInt(dg,10)||null:null;planCells(el.dataset.pid);planNote()});
+  var el=e.target;if(el.tagName!=='INPUT')return;var dg=el.value.replace(/\D/g,'').slice(0,9);if(el.value!==dg)el.value=dg;
+  PLAN[el.dataset.pid][MONTHS[S.pm].k][el.dataset.f]=dg?parseInt(dg,10)||null:null;planRow(el.dataset.pid);planNote()});
 $('pt').addEventListener('focusin',function(e){var el=e.target;if(el.tagName==='INPUT')el.value=el.value.replace(/\D/g,'')});
-$('pt').addEventListener('focusout',function(e){var el=e.target;if(el.tagName!=='INPUT')return;var v=PLAN[el.dataset.pid][MONTHS[+el.dataset.m].k];el.value=v?fmt(v,0):''});
+$('pt').addEventListener('focusout',function(e){var el=e.target;if(el.tagName!=='INPUT')return;var v=PLAN[el.dataset.pid][MONTHS[S.pm].k][el.dataset.f];el.value=v!=null?fmt(v,0):''});
 $('pt').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.target.blur();showTab('ind')}});
-function showTab(t,pid){
+$('pm-seg').addEventListener('click',function(e){var b=e.target.closest('[data-pm]');if(!b||+b.dataset.pm===S.pm)return;
+  S.pm=+b.dataset.pm;syncUI();var pw=$('pw');pw.classList.add('out');setTimeout(function(){renderPlan();pw.classList.remove('out')},130)});
+function showTab(t,pid,f){
   closePop();closeWhy();closeView();
   if(S.tab!==t){S.tab=t;if(t==='ind'){S.sel=null;render()}
     $('view-ind').classList.toggle('on',t==='ind');$('view-plan').classList.toggle('on',t==='plan');syncUI()}
   if(t!=='plan'||!pid)return;
+  if(S.pm!==0){S.pm=0;renderPlan();syncUI()}
   var tr=$('plr-'+pid),pw=$('pw'),top=tr.offsetTop;
   PRODUCTS.forEach(function(p){$('plr-'+p.id).classList.toggle('hl',p.id===pid)});
-  if(top-62<pw.scrollTop||top+54>pw.scrollTop+pw.clientHeight)pw.scrollTop=Math.max(0,top-62);
-  setTimeout(function(){var inp=$('pl-'+pid+'-0');try{inp.focus({preventScroll:true});inp.select()}catch(e){}},170);
+  if(top-62<pw.scrollTop||top+68>pw.scrollTop+pw.clientHeight)pw.scrollTop=Math.max(0,top-62);
+  setTimeout(function(){var inp=$('pl-'+pid+'-'+(f||'q'));try{inp.focus({preventScroll:true});inp.select()}catch(e){}},170);
   clearTimeout(hlT);hlT=setTimeout(function(){tr.classList.remove('hl')},2400)}
 $('tab-ind').addEventListener('click',function(){showTab('ind')});
 $('tab-plan').addEventListener('click',function(){showTab('plan')});
@@ -831,7 +874,7 @@ function syncUI(){
   press('sw-today-0',!S.today);press('sw-today-1',S.today);press('sw-chg-0',!S.changes);press('sw-chg-1',S.changes);
   press('pd-7',S.days===7);press('pd-14',S.days===14);press('ch-today',S.today);press('ch-bad',S.onlyBad);
   press('ph-0',!S.photo);press('ph-40',S.photo===40);press('ph-64',S.photo===64);
-  press('tab-ind',S.tab==='ind');press('tab-plan',S.tab==='plan');
+  press('pm-0',S.pm===0);press('pm-1',S.pm===1);press('tab-ind',S.tab==='ind');press('tab-plan',S.tab==='plan');
   press('btn-full',S.full);$('full-t').textContent=S.full?'Свернуть':'Во весь экран'}
 document.querySelector('.lab').addEventListener('click',function(e){
   var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k,v=b.dataset.v;
