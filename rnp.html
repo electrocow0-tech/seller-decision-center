@@ -100,7 +100,12 @@ tr.in td{animation:rowin .22s ease both}
 .st{flex:none;border:0;height:19px;padding:0 6px;border-radius:6px;background:var(--neg-bg);color:var(--neg);font-size:11px;font-weight:600;line-height:19px}
 .st:hover,.why:hover{text-decoration:underline}
 .ml{flex:1;min-width:0;font-size:13.5px;line-height:18px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-tr.m.pl .ml,tr.m.pl td.v .n{color:var(--ink3)}
+tr.m.pl .ml,tr.m.pl td.v .n{color:var(--ink2)}
+tr.fa td.v .n{font-weight:600}
+tr.fa .ml{color:var(--ink);font-weight:500}
+td.v.per .w{font-size:10.5px}
+.tw td.hd{--rw:0px;text-align:left;padding-left:12px;font-size:13px;line-height:19px;color:var(--ink2);text-overflow:ellipsis}
+.sg.col{flex-direction:column;align-items:flex-start;gap:3px;height:auto;font-size:11.5px;line-height:13px;text-align:left;white-space:normal}
 td.v{cursor:cell}
 td.v .n{display:block;font-size:14px;line-height:18px;min-height:18px}
 tr.p td.v .n{font-family:var(--f-disp);font-weight:600;line-height:19px}
@@ -237,6 +242,14 @@ tr.p>td{background:var(--prow)}
 .pw th:nth-child(4),.pw td:nth-child(4){--rc:var(--line-strong)}
 .pw th:last-child,.pw td:last-child{--rw:0px}
 .cl{font-size:13px;color:var(--ink3);margin-left:6px}
+.pwrap{position:relative;display:inline-flex}
+.pp{position:absolute;top:calc(100% + 8px);left:0;z-index:25;width:max-content;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:var(--shadow-pop);padding:12px 14px;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .13s ease,transform .13s ease,visibility 0s .13s}
+.pp.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
+.pp-r{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2)}
+.pp input{height:36px;box-sizing:border-box;border:1.5px solid var(--line-control);border-radius:12px;background:var(--surface);color:var(--ink);font:500 14px var(--f-text);padding:0 8px}
+.pp input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pp-e{min-height:18px;margin-top:6px;font-size:12.5px;line-height:18px;font-weight:600;color:var(--neg)}
+.pp-h{font-size:12.5px;line-height:18px;color:var(--ink3)}
 .row.r2{min-height:36px;gap:18px}
 .sw{display:inline-flex;align-items:center;gap:8px;height:36px;border:0;background:none;padding:0 4px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
 .sw i{position:relative;flex:none;width:34px;height:20px;border-radius:10px;background:var(--line-control);transition:background .15s}
@@ -271,10 +284,8 @@ html.fson{overflow:hidden}
     <div class="grp"><span>Строк у раскрытого товара</span>
       <div class="seg" role="group" aria-label="Строк у раскрытого товара"><button type="button" id="sw-rows-4" data-k="rows" data-v="4">4</button><button type="button" id="sw-rows-6" data-k="rows" data-v="6">6</button><button type="button" id="sw-rows-17" data-k="rows" data-v="17">Как в прототипе, 17</button></div>
       <i id="rows-note"></i></div>
-    <div class="grp"><span>План</span>
+    <div class="grp" data-tip="Факт: что продано. План: ваш план на эти дни, из раздела „План“. Выполнение: факт к плану"><span>План</span>
       <div class="seg" role="group" aria-label="План"><button type="button" id="sw-plan-row" data-k="plan" data-v="row">Строкой под показателем</button><button type="button" id="sw-plan-col" data-k="plan" data-v="col">Узким столбцом</button><button type="button" id="sw-plan-off" data-k="plan" data-v="off">Скрыт</button></div></div>
-    <div class="grp"><span>Столбец «Сегодня»</span>
-      <div class="seg" role="group" aria-label="Столбец «Сегодня»"><button type="button" id="sw-today-0" data-k="today" data-v="0">Выключен</button><button type="button" id="sw-today-1" data-k="today" data-v="1">Включён</button></div></div>
     <div class="grp"><span>Строка «Что меняли»</span>
       <div class="seg" role="group" aria-label="Строка «Что меняли»"><button type="button" id="sw-chg-0" data-k="changes" data-v="0">Скрыта</button><button type="button" id="sw-chg-1" data-k="changes" data-v="1">Показана</button></div></div>
   </section>
@@ -308,13 +319,19 @@ html.fson{overflow:hidden}
             <div class="row">
               <label class="btn" for="sel-view" data-tip="Готовый набор строк таблицы. Свой набор собирается в «Настроить вид»"><span class="k">Вид</span><select id="sel-view" aria-label="Готовый вид"></select></label>
               <span class="cl">Период</span>
-              <div class="seg" role="group" aria-label="Период"><button type="button" id="pd-7" data-days="7">7 дней</button><button type="button" id="pd-14" data-days="14">14 дней</button></div>
+              <div class="pwrap">
+                <div class="seg" id="per-seg" role="group" aria-label="Период"><button type="button" id="pd-today" data-per="today">Сегодня</button><button type="button" id="pd-7" data-per="7">7 дней</button><button type="button" id="pd-14" data-per="14">14 дней</button><button type="button" id="pd-custom" data-per="custom" aria-haspopup="dialog" aria-expanded="false">Свой период</button></div>
+                <div class="pp" id="pp" role="dialog" aria-label="Свой период">
+                  <div class="pp-r"><label for="d-from">с</label><input type="date" id="d-from"><label for="d-to">по</label><input type="date" id="d-to"><button type="button" class="btn s dark" id="btn-show">Показать</button></div>
+                  <div class="pp-e" id="pp-e" role="alert"></div>
+                  <div class="pp-h" id="pp-h"></div>
+                </div>
+              </div>
               <span class="sp"></span>
               <button type="button" class="btn" id="btn-view" aria-expanded="false" data-tip="Открывает панель: какие строки показывать, в каком порядке и какого размера фото"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg>Настроить вид</button>
               <button type="button" class="btn" id="btn-full" aria-pressed="false" data-tip="Таблица на всё окно. Вернуться можно этой же кнопкой или клавишей Esc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="full-t">Во весь экран</span></button>
             </div>
             <div class="row r2">
-              <button type="button" class="sw" id="ch-today" role="switch" aria-checked="true" data-tip="Показывает сегодняшний неполный день последним столбцом. Обновляется раз в час"><i></i><span>Столбец „Сегодня“</span><em>вкл</em></button>
               <button type="button" class="sw" id="ch-bad" role="switch" aria-checked="false" data-tip="Оставляет в таблице только товары, у которых есть красное слово: ниже плана, выше порога, мало остатка, убыток"><i></i><span>Только товары с проблемой</span><b id="bad-cnt"></b><em>выкл</em></button>
               <span class="sp"></span>
               <div class="finfo" id="finfo" aria-live="polite"><span id="finfo-t"></span><button type="button" class="lnk" id="btn-all">Показать все</button></div>
@@ -374,7 +391,7 @@ html.fson{overflow:hidden}
 <script>
 (function(){
 'use strict';
-var NB=' ',MINUS='−',HIST=28;
+var NB=' ',MINUS='−',HIST=60;
 var TODAY=new Date(Date.UTC(2026,11,18));
 var WD=['вс','пн','вт','ср','чт','пт','сб'];
 function $(id){return document.getElementById(id)}
@@ -471,23 +488,24 @@ var PRODUCTS=[
 var P={};PRODUCTS.forEach(function(p){P[p.id]=p});
 var B={};
 function gen(p,idx){
-  var r=rng(1000+idx*77),q=rng(5000+idx*31),o={},s=p.issue==='stock'?p.base*33:p.base*(18+idx*3),dip=8+Math.floor(r()*14);
+  var NEWD=HIST-28,rNew=rng(1000+idx*77),qNew=rng(5000+idx*31),r=rng(9000+idx*13),q=rng(7000+idx*17),o={},s=p.base*30,dip=NEWD+8+Math.floor(rNew()*14);
   var disc=.3+idx%4*.05,logi=40+p.price*.03,pos=6+idx*2;
   for(var di=0;di<=HIST;di++){
+    if(di===NEWD){r=rNew;q=qNew;s=p.issue==='stock'?p.base*33:p.base*(18+idx*3)}
     var wd=dateOf(di).getUTCDay(),wk=(wd===0||wd===6)?1.14:1,dem=Math.round(p.base*wk),f=.94+r()*.19;
     if(!p.issue&&di===dip)f=.84;
-    if(p.issue==='orders'&&di>=23)f*=.72;
+    if(p.issue==='orders'&&di>=NEWD+23)f*=.72;
     var orders=Math.max(1,Math.round(dem*f*(di===HIST?.56:1)));
     var views=Math.round(orders/(p.cr*(.95+r()*.1)));
     var carts=Math.max(orders,Math.round(views*p.cart*(.96+r()*.08)));
-    var hot=p.issue==='drr'&&di>=22;
+    var hot=p.issue==='drr'&&di>=NEWD+22;
     var clicks=Math.round(views*p.ad*(.9+r()*.2)*(hot?1.5:1));
     var imps=Math.round(clicks/(.04*(.9+r()*.2)));
     var adSpend=Math.round(views*p.ad*p.cpc*(.92+r()*.16)*(hot?2.9:1));
     var revenue=Math.round(orders*p.price*(.98+r()*.04));
     var buyouts=Math.round(orders*(.86+r()*.07));
     var profit=Math.round(orders*p.unit*(.95+r()*.1)-adSpend);
-    s-=orders;if(p.issue!=='stock'&&s<p.base*12)s+=p.base*25;if(s<0)s=0;
+    s-=orders;if((p.issue!=='stock'||di<NEWD)&&s<p.base*12)s+=p.base*25;if(s<0)s=0;
     var from=Math.max(0,Math.min(di,HIST-1)-6),to=Math.min(di,HIST-1),sum=di<HIST?orders:0,cnt=di<HIST?1:0,j;
     for(j=from;j<=to&&j<di;j++){sum+=o.orders[j];cnt++}
     var sd=cnt?s/(sum/cnt):null,share=views?Math.min(1,clicks/views):0,avgP=revenue/orders,buyRub=Math.round(buyouts*avgP);
@@ -509,14 +527,14 @@ function gen(p,idx){
 }
 PRODUCTS.forEach(function(p,i){B[p.id]=gen(p,i)});
 B.all={};Object.keys(B.p1).forEach(function(k){B.all[k]=[];for(var di=0;di<=HIST;di++){var t=0;PRODUCTS.forEach(function(p){t+=B[p.id][k][di]||0});B.all[k].push(t)}});
-var EVENTS={18:['цена'],22:['реклама','поставка'],25:['фото']};
+var EVENTS={};[[42,['поставка']],[24,['цена']],[10,['цена']],[6,['реклама','поставка']],[3,['фото']]].forEach(function(x){EVENTS[HIST-x[0]]=x[1]});
 
 /* план: товар на месяц в штуках, рублях и по прибыли; по дням раскладывается по недельной форме продаж */
 var MONTHS=[{k:'2026-12',n:'Декабрь 2026',g:'декабрь',y:2026,m:11,days:31},{k:'2027-01',n:'Январь 2027',g:'январь',y:2027,m:0,days:31}];
 function wday(d){var w=d.getUTCDay();return w===0||w===6?1.14:1}
 MONTHS.forEach(function(mo){mo.w=0;for(var d=1;d<=mo.days;d++)mo.w+=wday(new Date(Date.UTC(mo.y,mo.m,d)))});
 var PLAN={},AP={},CO={},CV={},PK={orders:'q',revenue:'r',profit:'p'},PLN={orders:1,revenue:1,profit:1,views:1,carts:1};
-function tot(pid,k){var t=0;for(var i=0;i<HIST;i++)t+=B[pid][k][i];return t}
+function tot(pid,k){var t=0;for(var i=HIST-28;i<HIST;i++)t+=B[pid][k][i];return t}
 PRODUCTS.forEach(function(p,i){
   AP[p.id]=tot(p.id,'revenue')/tot(p.id,'orders');CO[p.id]=tot(p.id,'orders')/tot(p.id,'carts');CV[p.id]=tot(p.id,'carts')/tot(p.id,'views');
   var d={q:null,r:null,p:null},j={q:null,r:null,p:null},q=Math.round(p.base*31/10)*10,r=Math.round(p.base*31*p.price/10000)*10000;
@@ -533,8 +551,14 @@ function planM(pid,mid,mo){var x=PLAN[pid][mo.k],q=x.q!=null?x.q:x.r!=null?x.r/A
 function planDay(pid,mid,di){
   if(!PLN[mid])return null;
   if(pid==='all'){var t=0,any=false;PRODUCTS.forEach(function(p){var x=planDay(p.id,mid,di);if(x!=null){t+=x;any=true}});return any?t:null}
-  var d=dateOf(di),mo=d.getUTCFullYear()===MONTHS[1].y&&d.getUTCMonth()===MONTHS[1].m?MONTHS[1]:MONTHS[0],v=planM(pid,mid,mo);
-  return v==null?null:v*wday(d)/mo.w}
+  var d=dateOf(di),y=d.getUTCFullYear(),m=d.getUTCMonth(),mo=y===MONTHS[1].y&&m===MONTHS[1].m?MONTHS[1]:MONTHS[0],v=planM(pid,mid,mo);
+  if(v==null)return null;
+  var mi=minfo(y,m),dd=d.getUTCDate();return Math.round(v*mi.cw[dd]/mi.w)-Math.round(v*mi.cw[dd-1]/mi.w)}
+/* дневной план целый: накопленное округление, поэтому сумма дней месяца равна плану месяца, а сумма любого отрезка равна сумме его дней */
+var MINFO={};
+function minfo(y,m){var k=y+'-'+m,o=MINFO[k];if(o)return o;
+  var n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),cw=[0];for(var d=1;d<=n;d++)cw.push(cw[d-1]+wday(new Date(Date.UTC(y,m,d))));
+  return MINFO[k]={cw:cw,w:cw[n]}}
 function planSum(pid,mid,from,to){var t=0,v;for(var i=from;i<=to;i++){v=planDay(pid,mid,i);if(v==null)return null;t+=v}return t}
 
 function val(pid,mid,di){var m=M[mid],b=B[pid];
@@ -558,8 +582,14 @@ function st(pid,mid,di){var v=val(pid,mid,di),low={w:'Ниже плана',bad:t
   if(mid==='drr')return v>15?{w:'Выше порога',bad:true}:null;
   if(mid==='stockDays')return v<7?{w:'Мало',bad:true}:null;
   return null}
-function pst(pid){var c=[['orders',HIST-1],['drr',HIST-1],['stockDays',HIST-1],['profit',HIST-3]];
-  for(var i=0;i<c.length;i++){var s=st(pid,c[i][0],c[i][1]);if(s&&s.bad)return{w:s.w,mid:c[i][0],di:c[i][1]}}return null}
+function pst(pid){
+  var a=S.from,dl=Math.min(S.to,HIST-1),dp=Math.min(S.to,HIST-3),v,s;
+  if(a<HIST){var pl=planSum(pid,'orders',a,S.to),f=agg(pid,'orders',a,S.to);
+    if(pl&&f/pl<.9){s='за период: '+fmt(f,0)+' из '+fmt(pl,0)+', выполнение '+fmt(f/pl*100,0)+'%';return{w:'Ниже плана',mid:'orders',di:dl,det:s,tip:'Ниже плана '+s+'. План задаётся в разделе „План“'}}}
+  s=st(pid,'drr',dl);if(s&&s.bad){v='ДРР за '+dShort(dl)+': '+fmt(val(pid,'drr',dl),1)+'% при пороге 15%';return{w:s.w,mid:'drr',di:dl,det:v,tip:v}}
+  s=st(pid,'stockDays',dl);if(s&&s.bad){v='на '+dShort(dl)+' остатка хватит на '+fmt(val(pid,'stockDays',dl),1)+' дня при пороге 7 дней';return{w:s.w,mid:'stockDays',di:dl,det:v,tip:'Мало остатка: '+v}}
+  if(dp>=a){v=val(pid,'profit',dp);if(v<0){s='прибыль за '+dShort(dp)+': '+fmt(v,0)+NB+'₽';return{w:'Убыток',mid:'profit',di:dp,det:s,tip:'Убыток, '+s}}}
+  return null}
 
 /* состояние и готовые виды */
 var VIEWS=[
@@ -571,34 +601,53 @@ var VIEWS=[
 {id:'stock',n:'Остатки',rows:['orders','stockDays','stock','stockMp','stockOwn','toBuyer','fromBuyer','lost']},
 {id:'money',n:'Деньги',rows:['orders','profit','buyoutsRub','profitBA','adSpend','commission','logistics','cost','margin']}];
 var LABV={4:'utro',6:'utro6',17:'main'};
-var S={rows:[],subs:{},plan:'row',lastPlan:'row',today:true,changes:false,days:7,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:40,full:false,pm:0};
-try{localStorage.removeItem('rnp-today');if(localStorage.getItem('rnp-today-2')==='0')S.today=false}catch(e){}
+var S={rows:[],subs:{},plan:'row',lastPlan:'row',changes:false,per:'7',from:0,to:0,cf:null,ct:null,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:40,full:false,pm:0,exec:true};
+try{localStorage.removeItem('rnp-today');localStorage.removeItem('rnp-today-2')}catch(e){}
+function setPer(per,a,b){S.per=per;
+  if(per==='today')S.from=S.to=HIST;else if(per==='custom'){S.from=S.cf=a;S.to=S.ct=b}else{S.to=HIST;S.from=HIST-(+per)+1}
+  try{localStorage.setItem('rnp-period-1',per+'|'+(S.cf==null?'':S.cf)+'|'+(S.ct==null?'':S.ct))}catch(e){}}
+(function(){var v=null;try{v=localStorage.getItem('rnp-period-1')}catch(e){}
+  var x=(v||'').split('|'),a=parseInt(x[1],10),b=parseInt(x[2],10);
+  if(x[0]==='custom'&&a>=0&&b<=HIST&&a<=b)setPer('custom',a,b);else setPer(x[0]==='today'||x[0]==='14'?x[0]:'7')})();
+function perRange(){return'с '+dShort(S.from)+' по '+dShort(S.to)}
+function perLabel(){var n=S.to-S.from+1;return S.per==='today'?dShort(HIST)+', сегодня к 14:00':n+' '+plural(n,['день','дня','дней'])+', '+perRange()}
+function iso(di){var d=dateOf(di);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())}
+function diOf(str){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(str||'');return m?HIST-Math.round((TODAY.getTime()-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5):null}
 function setView(id){var v=VIEWS.filter(function(x){return x.id===id})[0];if(!v)return;
   S.rows=v.rows.slice();S.subs={};(v.subs||[]).forEach(function(k){S.subs[k]=true})}
 function curView(){var x=S.rows.filter(function(id){return id!=='plan'}).join();for(var i=0;i<VIEWS.length;i++)if(VIEWS[i].rows.join()===x)return VIEWS[i].id;return''}
 setView('utro');
-var cols=[],vis=[],W={c0:248,period:96,plan:86,day:81};
+var cols=[],vis=[],W={c0:248,period:166,plan:86,day:81};
+function exOn(pid,mid){return S.plan==='row'&&S.exec&&!!PK[mid]&&planM(pid,mid,MONTHS[0])!=null}
 function build(){
-  cols=[{t:'period'}];if(S.plan==='col')cols.push({t:'plan'});
-  for(var di=HIST-S.days;di<HIST;di++)cols.push({t:'day',di:di});
-  if(S.today)cols.push({t:'today',di:HIST});
+  cols=[];if(S.per!=='today')cols.push({t:'period'});if(S.plan==='col')cols.push({t:'plan'});
+  for(var di=S.from;di<=S.to;di++)cols.push({t:di===HIST?'today':'day',di:di});
   vis=[{pid:'all',mid:'orders',k:'s'}];
   PRODUCTS.forEach(function(p){
     if(S.onlyBad&&!pst(p.id))return;
-    vis.push({pid:p.id,mid:'orders',k:'p'});
-    if(!S.open[p.id])return;
+    var open=!!S.open[p.id];vis.push({pid:p.id,mid:'orders',k:'p',hdr:open});
+    if(!open)return;
     S.rows.forEach(function(mid){
-      if(mid!=='orders')vis.push({pid:p.id,mid:mid,k:'m'});
-      if(S.plan==='row'&&PLN[mid]&&(mid==='orders'||planM(p.id,mid,MONTHS[0])!=null))vis.push({pid:p.id,mid:mid,k:'m',plan:true});
+      var has=!!PLN[mid]&&planM(p.id,mid,MONTHS[0])!=null;
+      vis.push({pid:p.id,mid:mid,k:'m',fa:mid==='orders'||(has&&S.plan!=='off')});
+      if(S.plan==='row'&&(has||mid==='orders'))vis.push({pid:p.id,mid:mid,k:'m',plan:true});
+      if(exOn(p.id,mid))vis.push({pid:p.id,mid:mid,k:'m',ex:true});
       if(M[mid].sub&&S.subs[mid])M[mid].sub.forEach(function(x){vis.push({pid:p.id,mid:x,k:'m',sub:true})})});
   });
 }
-function nk(row,c){return row.pid+'|'+row.mid+(row.plan?'|P':'')+'|'+c.t+'|'+(c.di==null?'':c.di)}
-function cellVal(row,c){var a=HIST-S.days,b=HIST-1,s;
-  if(c.t==='plan'){if(row.plan)return null;s=planSum(row.pid,row.mid,a,b);return s==null?null:s/S.days}
+function nk(row,c){return row.pid+'|'+row.mid+(row.plan?'|P':'')+(row.ex?'|E':'')+'|'+c.t+'|'+(c.di==null?'':c.di)}
+function cellVal(row,c){var a=S.from,b=S.to,f,pl;
+  if(c.t==='plan')return row.plan||row.ex?null:planSum(row.pid,row.mid,a,b);
+  if(row.ex){f=c.t==='period'?agg(row.pid,row.mid,a,b):val(row.pid,row.mid,c.di);pl=c.t==='period'?planSum(row.pid,row.mid,a,b):planDay(row.pid,row.mid,c.di);return f==null||!pl?null:f/pl*100}
   if(c.t==='period')return row.plan?planSum(row.pid,row.mid,a,b):agg(row.pid,row.mid,a,b);
   return row.plan?planDay(row.pid,row.mid,c.di):val(row.pid,row.mid,c.di)}
-function chg(pid,mid){var m=M[mid];if(m.a==='last'||m.a==='plan')return'';var n=S.days,c=agg(pid,mid,HIST-n,HIST-1),p=agg(pid,mid,HIST-2*n,HIST-n-1);
+function rowName(row){
+  if(row.ex)return'Выполнение плана, %'+(row.mid==='orders'?'':', '+mname(row.mid));
+  if(row.plan)return label(row.mid)+', план'+(PK[row.mid]?'':', расчётный');
+  return row.fa||row.k!=='m'?label(row.mid)+', факт':mname(row.mid)}
+function chgText(pid,mid){var x=chg(pid,mid),n=S.to-S.from+1;return x?x+' к '+(n===1?'прошлому дню':'прошлым '+n+' '+plural(n,['дню','дням','дням'])):''}
+function planPct(row){var pl=planSum(row.pid,row.mid,S.from,S.to),f=agg(row.pid,row.mid,S.from,S.to);return pl&&f!=null?fmt(f/pl*100,0)+'% плана':''}
+function chg(pid,mid){var m=M[mid];if(m.a==='last'||m.a==='plan')return'';var n=S.to-S.from+1;if(S.from-n<0)return'';var c=agg(pid,mid,S.from,S.to),p=agg(pid,mid,S.from-n,S.from-1);
   if(c==null||p==null)return'';if(m.u==='%')return signed(c-p,1)+NB+'п.п.';if(!p)return'';return signed((c-p)/Math.abs(p)*100,0)+'%'}
 
 /* таблица */
@@ -608,7 +657,7 @@ function colW(c){return c.t==='period'?W.period:c.t==='plan'?W.plan:W.day}
 function evText(n){return n+' '+plural(n,['событие','события','событий'])}
 function headCell(c,i){
   if(c.t==='period')return'<th class="per" data-hc="'+i+'"><b>За период</b>и изменение<span class="ev"></span></th>';
-  if(c.t==='plan')return'<th class="plc" data-hc="'+i+'"><b>План</b>в день<span class="ev"></span></th>';
+  if(c.t==='plan')return'<th class="plc" data-hc="'+i+'"><b>План</b>за период<span class="ev"></span></th>';
   if(c.t==='today')return'<th class="tdy" data-hc="'+i+'"><b>'+dShort(c.di)+'</b>сегодня<span class="ev">к 14:00</span></th>';
   var ev=EVENTS[c.di],sub=c.di===HIST-1?'вчера':WD[dateOf(c.di).getUTCDay()];
   return'<th'+(wday(dateOf(c.di))>1?' class="we"':'')+' data-hc="'+i+'"><b>'+dShort(c.di)+'</b>'+sub+'<span class="ev">'+(ev&&!S.changes?evText(ev.length):'')+'</span></th>'}
@@ -619,25 +668,31 @@ function photo(p){if(!S.photo)return'';
   return'<span class="ph'+(p?'':' none')+'">'+(p?'<img src="'+p.img+'" width="'+S.photo+'" height="'+S.photo+'" alt="" draggable="false">':'')+'</span>'}
 function firstCell(row,r){
   var a='<td class="c0" data-r0="'+r+'">';
-  if(row.k==='m'){var m=M[row.mid],lb=esc(label(row.mid));
-    if(row.plan){var cp=row.mid==='views'||row.mid==='carts';
-      return a+'<span class="ml sb'+(cp?' it':'')+'" data-rowsel="'+r+'" title="План: '+lb+(cp?'. Расчётный: от плана заказов по конверсиям товара за 4 недели':'')+'">'+(cp?'План расчётный':'План на день')+'</span></td>'}
-    if(row.sub)return a+'<span class="ml sb" data-rowsel="'+r+'" title="'+lb+'">'+m.n+'</span></td>';
-    return a+'<div class="mr">'+(m.sub?subArrow(row.mid,!!S.subs[row.mid]):'<span class="sa none"></span>')+'<span class="ml" data-rowsel="'+r+'" title="'+lb+'">'+lb+'</span></div></td>'}
-  if(row.k==='s')return a+'<div class="fx"><span class="tg none"></span>'+photo(null)+'<div class="pn"><div class="l1"><span class="nm">Магазин целиком</span></div><div class="sk"><span>'+PRODUCTS.length+' товаров, Заказы, шт</span></div></div></div></td>';
-  var p=P[row.pid],s=pst(row.pid),open=!!S.open[row.pid];
+  if(row.k==='m'){var m=M[row.mid],lb=esc(label(row.mid)),sp='<span class="sa none"></span>',rs=' data-rowsel="'+r+'"';
+    if(row.sub)return a+'<span class="ml sb"'+rs+' title="'+lb+'">'+m.n+'</span></td>';
+    if(row.ex)return a+'<div class="mr">'+sp+'<span class="ml"'+rs+' data-tip="Факт к плану за тот же день. Красное слово появляется, когда выполнение ниже 90%">Выполнение плана, %</span></div></td>';
+    if(row.plan&&!PK[row.mid])return a+'<span class="ml sb it"'+rs+' title="Расчётный план: от плана заказов по конверсиям товара за 4 недели">план, расчётный</span></td>';
+    if(row.plan)return a+'<div class="mr">'+sp+'<span class="ml"'+rs+' title="'+lb+', план">'+lb+', план</span></div></td>';
+    return a+'<div class="mr">'+(m.sub?subArrow(row.mid,!!S.subs[row.mid]):sp)+'<span class="ml"'+rs+' title="'+lb+'">'+lb+(row.fa?', факт':'')+'</span></div></td>'}
+  if(row.k==='s')return a+'<div class="fx"><span class="tg none"></span>'+photo(null)+'<div class="pn"><div class="l1"><span class="nm">Магазин целиком</span></div><div class="sk"><span>'+PRODUCTS.length+' товаров, Заказы, шт, факт</span></div></div></div></td>';
+  var p=P[row.pid],s=pst(row.pid),open=!!row.hdr;
   return'<td class="c0 pc" data-r0="'+r+'" data-pid="'+p.id+'"><div class="fx"><button type="button" class="tg" aria-expanded="'+open+'" aria-label="'+(open?'Свернуть':'Раскрыть')+' товар">'+CHEV+'</button>'+photo(p)+
-    '<div class="pn"><div class="l1"><span class="nm" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+(s?'<button type="button" class="st" data-w="'+p.id+'|'+s.mid+'|'+s.di+'">'+s.w+'</button>':'')+
-    '</div><div class="sk"><span>'+p.sku+', Заказы, шт</span>'+subArrow('orders',open&&!!S.subs.orders)+'</div></div></div></td>'}
+    '<div class="pn"><div class="l1"><span class="nm" title="'+esc(p.name)+'">'+esc(p.name)+'</span>'+(s?'<button type="button" class="st" data-w="'+p.id+'|'+s.mid+'|'+s.di+'" data-tip="'+esc(s.tip)+'">'+s.w+'</button>':'')+
+    '</div><div class="sk"><span>'+p.sku+(open?'':', Заказы, шт, факт')+'</span></div></div></div></td>'+
+    (open?'<td class="hd pc" data-pid="'+p.id+'" colspan="'+(cols.length+1)+'">'+(s?esc(s.det):'')+'</td>':'')}
 function cell(r,ci){
-  var row=vis[r],c=cols[ci],isP=!!row.plan||c.t==='plan',d=isP?0:(M[row.mid].d||0),cls='v',w='',ex='',v=cellVal(row,c),n=fmt(v,d);
-  if(isP&&row.pid!=='all'){var cp=row.mid==='views'||row.mid==='carts';
+  var row=vis[r],c=cols[ci],isP=!!row.plan||c.t==='plan',d=isP||row.ex?0:(M[row.mid].d||0),cls='v',w='',ex='',v=cellVal(row,c),n=fmt(v,d),s;
+  if(isP&&row.pid!=='all'){var cp=!PK[row.mid];
     if(v!=null){cls+=' plk'+(cp?' calc':'');ex=' data-plan="'+row.pid+'" data-pf="'+(PK[row.mid]||'q')+'" title="'+(cp?'Расчётный план, считается от плана заказов. ':'')+'Изменить план"'}
     else if(row.mid==='orders'&&(c.t==='period'||c.t==='plan'))n='<button type="button" class="lnk" data-plan="'+row.pid+'" data-pf="q">Задать план</button>'}
-  if(c.t==='period'){cls+=' per';var x=row.plan?'':chg(row.pid,row.mid);if(x)w='<span class="w">'+x+'</span>'}
-  else if(c.t==='plan')cls+=' plc';
-  else{if(c.t==='today')cls+=' tdy';else if(wday(dateOf(c.di))>1)cls+=' we';
-    var s=row.plan?null:st(row.pid,row.mid,c.di);
+  if(c.t==='period')cls+=' per';else if(c.t==='plan')cls+=' plc';else if(c.t==='today')cls+=' tdy';else if(wday(dateOf(c.di))>1)cls+=' we';
+  if(row.ex){
+    if(v!=null&&v<90&&(c.t==='period'||(c.t==='day'&&!(row.mid==='profit'&&c.di>=HIST-2)))){cls+=' bad';w='<button type="button" class="w why" data-w="'+row.pid+'|'+row.mid+'|'+(c.t==='period'?Math.min(S.to,HIST-1):c.di)+'">Ниже плана</button>'}}
+  else if(c.t==='period'){
+    if(!row.plan){var x=S.plan==='col'&&PLN[row.mid]?planPct(row):'';if(!x)x=chgText(row.pid,row.mid);if(x)w='<span class="w">'+x+'</span>'}}
+  else if(c.t!=='plan'){
+    s=row.plan?null:st(row.pid,row.mid,c.di);
+    if(s&&s.w==='Ниже плана'&&row.k==='m'&&exOn(row.pid,row.mid))s=null;
     if(s&&s.bad){cls+=' bad';w='<button type="button" class="w why" data-w="'+row.pid+'|'+row.mid+'|'+c.di+'">'+s.w+'</button>'}
     else if(s)w='<span class="w">'+s.w+'</span>'}
   if(S.notes[nk(row,c)])cls+=' nt';
@@ -647,16 +702,16 @@ function render(){
   closePop();hideTip();build();
   var c0=W.c0+(S.photo?S.photo+6:0),sum=c0,h='<colgroup><col style="width:'+c0+'px">',i;
   cols.forEach(function(c){sum+=colW(c);h+='<col style="width:'+colW(c)+'px">'});
-  h+='<col></colgroup><thead><tr><th class="c0"><b>Товар и показатель</b>'+S.days+' дней по вчера<span class="ev"></span></th>';
+  h+='<col></colgroup><thead><tr><th class="c0"><b>Товар и показатель</b>'+perLabel()+'<span class="ev"></span></th>';
   cols.forEach(function(c,i){h+=headCell(c,i)});
   h+='<th class="fill"></th></tr>';
   if(S.changes){h+='<tr class="chg"><th class="c0">Что меняли</th>';cols.forEach(function(c){h+=chgCell(c)});h+='<th class="fill"></th></tr>'}
   h+='</thead><tbody>';
   vis.forEach(function(row,r){
     var fresh=row.k==='m'&&(S.fresh===row.pid||(row.sub&&S.freshSub===M[row.mid].par));
-    h+='<tr class="'+(row.k==='m'?'m':'p')+(row.plan?' pl':'')+(row.sub?' sbr':'')+(fresh?' in':'')+'">'+firstCell(row,r);
-    for(i=0;i<cols.length;i++)h+=cell(r,i);
-    h+='<td class="fill"></td></tr>'});
+    h+='<tr class="'+(row.k==='m'?'m':'p')+(row.plan?' pl':'')+(row.ex?' pl ex':'')+(row.fa?' fa':'')+(row.sub?' sbr':'')+(fresh?' in':'')+'">'+firstCell(row,r);
+    if(!row.hdr){for(i=0;i<cols.length;i++)h+=cell(r,i);h+='<td class="fill"></td>'}
+    h+='</tr>'});
   if(vis.length===1)h+='<tr class="m"><td class="c0"><span class="ml sb">Отклонений за вчера нет</span></td><td colspan="'+(cols.length+1)+'"></td></tr>';
   tb.className=S.photo?'ph'+S.photo:'';tb.innerHTML=h+'</tbody>';tb.style.minWidth=sum+'px';S.fresh=null;S.freshSub=null;hovC=-1;applySel();
 }
@@ -669,7 +724,7 @@ function selRect(){if(!S.sel)return null;var a=S.sel.a,b=S.sel.b;return{r1:Math.
 function applySel(){
   var q=selRect(),pids={},mids={},r,nd=0,rest=[];
   if(q&&(q.r2>=vis.length||q.c2>=cols.length)){S.sel=null;q=null}
-  if(q){for(r=q.r1;r<=q.r2;r++){pids[vis[r].pid]=1;mids[vis[r].mid+(vis[r].plan?'#':'')]=1}}
+  if(q){for(r=q.r1;r<=q.r2;r++){pids[vis[r].pid]=1;if(!vis[r].hdr)mids[vis[r].mid+(vis[r].plan?'#p':'')+(vis[r].ex?'#e':'')]=1}}
   tb.querySelectorAll('td.v').forEach(function(td){var r=+td.dataset.r,c=+td.dataset.c,on=!!q&&r>=q.r1&&r<=q.r2&&c>=q.c1&&c<=q.c2,l=td.classList;
     l.toggle('sel',on);l.toggle('et',on&&r===q.r1);l.toggle('eb',on&&r===q.r2);l.toggle('el',on&&c===q.c1);l.toggle('er',on&&c===q.c2)});
   tb.querySelectorAll('th[data-hc]').forEach(function(th){var c=+th.dataset.hc;th.classList.toggle('hs',!!q&&c>=q.c1&&c<=q.c2)});
@@ -687,13 +742,14 @@ function applySel(){
 }
 function safeName(s){s=String(s).replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(s)?"'"+s:s}
 function copyText(){
-  var q=selRect();if(!q)return null;var head=['Артикул','Товар','Показатель','Единица'],L=[],nd=0,r,c;
-  for(c=q.c1;c<=q.c2;c++){var col=cols[c];if(col.t==='period')head.push('За период');else if(col.t==='plan')head.push('План в день');else{head.push(dFull(col.di));nd++}}
+  var q=selRect();if(!q)return null;var head=['Артикул','Товар','Показатель','Единица'],L=[],nd=0,nr=0,r,c;
+  for(c=q.c1;c<=q.c2;c++){var col=cols[c];if(col.t==='period')head.push('За период');else if(col.t==='plan')head.push('План за период');else{head.push(dFull(col.di));nd++}}
   L.push(head.join('\t'));
-  for(r=q.r1;r<=q.r2;r++){var row=vis[r],p=P[row.pid],m=M[row.mid],line=[p?p.sku:'',safeName(p?p.name:'Магазин целиком'),(row.plan?'План: ':'')+mname(row.mid),m.u];
-    for(c=q.c1;c<=q.c2;c++)line.push(raw(cellVal(row,cols[c]),row.plan||cols[c].t==='plan'?0:(m.d||0)));
+  for(r=q.r1;r<=q.r2;r++){var row=vis[r],p=P[row.pid],m=M[row.mid];if(row.hdr)continue;nr++;
+    var line=[p?p.sku:'',safeName(p?p.name:'Магазин целиком'),rowName(row),row.ex?'%':m.u];
+    for(c=q.c1;c<=q.c2;c++)line.push(raw(cellVal(row,cols[c]),row.plan||row.ex||cols[c].t==='plan'?0:(m.d||0)));
     L.push(line.join('\t'))}
-  return{text:L.join('\n'),rows:q.r2-q.r1+1,days:nd}}
+  return{text:L.join('\n'),rows:nr,days:nd}}
 function copied(t){toast('Скопировано: '+t.rows+' '+plural(t.rows,['строка','строки','строк'])+', '+t.days+' '+plural(t.days,['день','дня','дней']))}
 function doCopy(){
   var t=copyText();if(!t)return;
@@ -723,13 +779,10 @@ tb.addEventListener('mouseover',function(e){
 });
 tb.addEventListener('mouseleave',function(){hideTip();hovCol(-1)});
 document.addEventListener('mouseup',function(){dragSel=false});
-function toggleSub(mid,pc){
-  if(pc&&!S.open[pc.dataset.pid]){S.open[pc.dataset.pid]=true;S.subs[mid]=true;S.fresh=pc.dataset.pid}
-  else{S.subs[mid]=!S.subs[mid];S.freshSub=S.subs[mid]?mid:null}
-  S.sel=null;syncUI();renderTiles();render()}
+function toggleSub(mid){S.subs[mid]=!S.subs[mid];S.freshSub=S.subs[mid]?mid:null;S.sel=null;syncUI();renderTiles();render()}
 tb.addEventListener('click',function(e){
   var w=e.target.closest('[data-w]');if(w){openWhy(w.dataset.w);return}
-  var sa=e.target.closest('[data-sub]');if(sa){toggleSub(sa.dataset.sub,sa.closest('td.pc'));return}
+  var sa=e.target.closest('[data-sub]');if(sa){toggleSub(sa.dataset.sub);return}
   var pl=e.target.closest('[data-plan]');if(pl&&!e.altKey&&!e.shiftKey){showTab('plan',pl.dataset.plan,pl.dataset.pf);return}
   var pc=e.target.closest('td.pc');
   if(pc){var pid=pc.dataset.pid;S.open[pid]=!S.open[pid];S.fresh=S.open[pid]?pid:null;S.sel=null;render();return}
@@ -741,13 +794,13 @@ $('btn-copy').addEventListener('click',doCopy);
 var pop=$('pop'),tip=$('tip'),popCell=null,toastT=0;
 function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
 function withUnit(mid,s){var u=M[mid].u;return u==='%'?s+'%':s+NB+u}
-function dayLabel(c){return c.t==='period'?'итог за '+S.days+' дней':c.t==='plan'?'план в день':c.t==='today'?dShort(c.di)+', сегодня к 14:00':dShort(c.di)}
+function dayLabel(c){return c.t==='period'?'итог '+perRange():c.t==='plan'?'план за период':c.t==='today'?dShort(c.di)+', сегодня к 14:00':dShort(c.di)}
 function popTab(t){['q','n'].forEach(function(k){$('tab-'+k).setAttribute('aria-pressed',String(k===t));$('pane-'+k).classList.toggle('on',k===t)})}
 function focusTa(t){setTimeout(function(){try{$('ta-'+t).focus({preventScroll:true})}catch(e){}},40)}
 function openPop(td){
-  var row=vis[+td.dataset.r],c=cols[+td.dataset.c],v=cellVal(row,c),num=fmt(v,row.plan||c.t==='plan'?0:(M[row.mid].d||0));
+  var row=vis[+td.dataset.r],c=cols[+td.dataset.c],v=cellVal(row,c),num=fmt(v,row.plan||row.ex||c.t==='plan'?0:(M[row.mid].d||0));
   popCell={td:td,key:nk(row,c)};
-  $('pop-c').innerHTML='<b>'+esc(P[row.pid]?P[row.pid].name:'Магазин целиком')+'</b>, '+esc((row.plan?'План: ':'')+mname(row.mid))+', '+dayLabel(c)+', <b>'+(num?esc(withUnit(row.mid,num)):'числа нет')+'</b>';
+  $('pop-c').innerHTML='<b>'+esc(P[row.pid]?P[row.pid].name:'Магазин целиком')+'</b>, '+esc(rowName(row))+', '+dayLabel(c)+', <b>'+(num?esc(row.ex?num+'%':withUnit(row.mid,num)):'числа нет')+'</b>';
   var note=S.notes[popCell.key]||'';$('ta-n').value=note;$('ta-q').value='';popTab(note?'n':'q');
   var rc=td.getBoundingClientRect(),pw=320,ph=pop.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
   var x=rc.right+8;if(x+pw>vw-8)x=rc.left-pw-8;if(x<8)x=8;
@@ -783,6 +836,7 @@ function closeWhy(){drWhy.classList.remove('on')}
 $('btn-why-close').addEventListener('click',closeWhy);
 document.addEventListener('mousedown',function(e){
   if(popCell&&!pop.contains(e.target))closePop();
+  if(pp.classList.contains('on')&&!e.target.closest('.pwrap'))closePP();
   if(drWhy.classList.contains('on')&&!drWhy.contains(e.target)&&!e.target.closest('[data-w]'))closeWhy()});
 
 /* настройка вида плитками */
@@ -798,11 +852,11 @@ function renderTiles(){
   Object.keys(tileEls).forEach(function(id){if(want.indexOf(id)<0){var el=tileEls[id];delete tileEls[id];el.classList.add('new');setTimeout(function(){el.remove()},180)}});
   want.forEach(function(id,i){
     var el=tileEls[id];
-    if(el){if(id==='add')return;var sg=el.querySelector('.sg');if(sg)sg.setAttribute('aria-pressed',String(!!S.subs[id]));else el.querySelector('span').textContent=tileNote(id);return}
+    if(el){if(id==='add')return;var sg=el.querySelector('.sg');if(id==='plan'){el.querySelector('span').textContent=tileNote(id);sg.setAttribute('aria-pressed',String(S.exec))}else if(sg)sg.setAttribute('aria-pressed',String(!!S.subs[id]));else el.querySelector('span').textContent=tileNote(id);return}
     if(id==='add'){el=document.createElement('button');el.type='button';el.className='tile add new';el.setAttribute('aria-label','Добавить показатель из каталога');el.innerHTML='<i>+</i><span>Добавить</span>'}
     else{el=document.createElement('div');el.className='tile new'+(id==='orders'?' lock':'')+(id==='plan'?' plan':'');
       el.innerHTML=(id==='orders'?'':'<button type="button" class="rm" data-rm="'+id+'" aria-label="Убрать из вида: '+esc(M[id].n)+'">'+MINUS+'</button>')+'<b>'+esc(label(id))+'</b>'+
-        (M[id].sub?'<button type="button" class="sg" data-sg="'+id+'" aria-pressed="'+!!S.subs[id]+'" aria-label="Показывать подгруппы: из рекламы и органика" title="Показывать подгруппы: из рекламы и органика"><i></i>подгруппы</button>':'<span>'+tileNote(id)+'</span>')}
+        (M[id].sub?'<button type="button" class="sg" data-sg="'+id+'" aria-pressed="'+!!S.subs[id]+'" aria-label="Показывать подгруппы: из рекламы и органика" title="Показывать подгруппы: из рекламы и органика"><i></i>подгруппы</button>':'<span>'+tileNote(id)+'</span>'+(id==='plan'?'<button type="button" class="sg col" data-ex="1" aria-pressed="'+S.exec+'" aria-label="Показывать строку «Выполнение плана, %»"><i></i>выполнение в процентах</button>':''))}
     el.dataset.id=id;var p=tpos(i);el.style.transform='translate('+p.x+'px,'+p.y+'px)';
     tilesEl.appendChild(el);tileEls[id]=el;
     requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.remove('new')})});
@@ -817,18 +871,18 @@ function renderCat(){
     h+='</div>'});
   $('cat').innerHTML=h}
 function setPlan(mode){S.plan=mode;if(mode!=='off')S.lastPlan=mode}
-function setToday(v){S.today=v;try{localStorage.setItem('rnp-today-2',v?'1':'0')}catch(e){}}
 function afterView(){S.sel=null;syncUI();renderTiles();render()}
 function openView(){closeWhy();drView.classList.add('on');$('btn-view').setAttribute('aria-expanded','true')}
 function closeView(){drView.classList.remove('on');$('btn-view').setAttribute('aria-expanded','false')}
 $('btn-view').addEventListener('click',function(){if(drView.classList.contains('on'))closeView();else openView()});
 $('btn-done').addEventListener('click',closeView);
-$('btn-reset').addEventListener('click',function(){S.plan='row';S.lastPlan='row';S.photo=40;setView('utro');afterView()});
+$('btn-reset').addEventListener('click',function(){S.plan='row';S.lastPlan='row';S.photo=40;S.exec=true;setView('utro');afterView()});
 $('ph-seg').addEventListener('click',function(e){var b=e.target.closest('[data-ph]');if(!b)return;swap(function(){S.photo=+b.dataset.ph})});
 $('cat').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b||b.disabled)return;var id=b.dataset.add;
   if(id==='plan')setPlan(S.lastPlan);else if(S.rows.indexOf(id)<0)S.rows.push(id);afterView()});
 tilesEl.addEventListener('click',function(e){
   var rm=e.target.closest('[data-rm]'),sg=e.target.closest('[data-sg]');
+  if(e.target.closest('[data-ex]')){S.exec=!S.exec;afterView();return}
   if(rm){var id=rm.dataset.rm;if(id==='plan')setPlan('off');else S.rows=S.rows.filter(function(x){return x!==id});afterView();return}
   if(sg){S.subs[sg.dataset.sg]=!S.subs[sg.dataset.sg];afterView();return}
   if(e.target.closest('.add')){S.cat=!S.cat;$('cat').hidden=!S.cat}});
@@ -920,8 +974,8 @@ function syncUI(){
   press('sw-rows-4',cv==='utro');press('sw-rows-6',cv==='utro6');press('sw-rows-17',cv==='main');
   $('rows-note').textContent=cv==='utro'||cv==='utro6'||cv==='main'?'':'другой набор';selView.value=cv;
   press('sw-plan-row',S.plan==='row');press('sw-plan-col',S.plan==='col');press('sw-plan-off',S.plan==='off');
-  press('sw-today-0',!S.today);press('sw-today-1',S.today);press('sw-chg-0',!S.changes);press('sw-chg-1',S.changes);
-  press('pd-7',S.days===7);press('pd-14',S.days===14);sw('ch-today',S.today);sw('ch-bad',S.onlyBad);
+  press('sw-chg-0',!S.changes);press('sw-chg-1',S.changes);
+  press('pd-today',S.per==='today');press('pd-7',S.per==='7');press('pd-14',S.per==='14');press('pd-custom',S.per==='custom');sw('ch-bad',S.onlyBad);
   var n=badN(),all=PRODUCTS.length,fi=$('finfo');$('bad-cnt').textContent=n+' из '+all;
   fi.classList.toggle('on',S.onlyBad||!!S.noBad);fi.classList.toggle('msg',!S.onlyBad);
   $('finfo-t').textContent=S.onlyBad?(n%10===1&&n%100!==11?'Показан ':'Показаны ')+n+' '+plural(n,['товар','товара','товаров'])+' из '+all+', у которых есть проблема':'Проблемных товаров нет';
@@ -931,11 +985,22 @@ function syncUI(){
 document.querySelector('.lab').addEventListener('click',function(e){
   var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k,v=b.dataset.v;
   if(S.tab!=='ind')showTab('ind');
-  swap(function(){if(k==='rows')setView(LABV[v]);else if(k==='plan')setPlan(v);else if(k==='today')setToday(v==='1');else S.changes=v==='1'})});
+  swap(function(){if(k==='rows')setView(LABV[v]);else if(k==='plan')setPlan(v);else S.changes=v==='1'})});
 selView.addEventListener('change',function(){var v=selView.value;if(v)swap(function(){setView(v)})});
-$('pd-7').addEventListener('click',function(){swap(function(){S.days=7})});
-$('pd-14').addEventListener('click',function(){swap(function(){S.days=14})});
-$('ch-today').addEventListener('click',function(){swap(function(){setToday(!S.today)})});
+var pp=$('pp');
+function openPP(){$('d-from').value=iso(S.cf==null?HIST-dateOf(HIST).getUTCDate()+1:S.cf);$('d-to').value=iso(S.ct==null?HIST:S.ct);
+  $('pp-e').textContent='';pp.classList.add('on');$('pd-custom').setAttribute('aria-expanded','true')}
+function closePP(){pp.classList.remove('on');$('pd-custom').setAttribute('aria-expanded','false')}
+$('per-seg').addEventListener('click',function(e){var b=e.target.closest('[data-per]');if(!b)return;var v=b.dataset.per;
+  if(v==='custom'){if(pp.classList.contains('on'))closePP();else openPP();return}
+  closePP();swap(function(){setPer(v)})});
+function applyCustom(){
+  var a=diOf($('d-from').value),b=diOf($('d-to').value),e='';
+  if(a==null||b==null)e='Укажите обе даты';else if(a>b)e='Дата «с» позже даты «по»';else if(a<0||b>HIST)e='Вне данных: выберите даты внутри отрезка ниже';
+  $('pp-e').textContent=e;if(e)return;closePP();swap(function(){setPer('custom',a,b)})}
+$('btn-show').addEventListener('click',applyCustom);
+pp.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();applyCustom()}});
+$('d-from').min=$('d-to').min=iso(0);$('d-from').max=$('d-to').max=iso(HIST);$('pp-h').textContent='Данные есть с '+dFull(0)+' по '+dFull(HIST);
 $('ch-bad').addEventListener('click',function(){swap(function(){setBad(!S.onlyBad)})});
 $('btn-all').addEventListener('click',function(){swap(function(){setBad(false)})});
 
@@ -951,7 +1016,7 @@ document.addEventListener('focusout',function(){hint(null,0)});
 /* клавиши */
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
-    if(popCell)closePop();else if(drWhy.classList.contains('on'))closeWhy();else if(drView.classList.contains('on'))closeView();
+    if(pp.classList.contains('on'))closePP();else if(popCell)closePop();else if(drWhy.classList.contains('on'))closeWhy();else if(drView.classList.contains('on'))closeView();
     else if(S.sel&&S.tab==='ind'){S.sel=null;applySel()}else if(S.full)setFull(false);
     return}
   if(!(e.ctrlKey||e.metaKey)||inField()||S.tab!=='ind')return;
@@ -962,7 +1027,7 @@ document.addEventListener('keydown',function(e){
 /* запуск */
 var IMG={p1:'organizer',p2:'jar',p3:'hangers',p4:'dish-rack',p5:'laundry-basket',p6:'shelf',p7:'drying-mat',p8:'hooks',p9:'storage-box'};
 PRODUCTS.forEach(function(p){p.img='img/'+IMG[p.id]+'.jpg'});
-$('cap-date').textContent='Данные по вчера, '+dShort(HIST-1);
+$('cap-date').textContent='Сегодня '+dShort(HIST)+', данные к 14:00';
 if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||''))$('hint').innerHTML='<kbd>Option</kbd> (Alt) и нажатие на цифру: вопрос или заметка';
 syncUI();renderTiles();renderPlan();render();
 })();
