@@ -262,6 +262,26 @@ tr.p>td{background:var(--prow)}
 .finfo.on{opacity:1;visibility:visible;transition:opacity .22s ease}
 .finfo.msg .lnk{display:none}
 .finfo .lnk{font-size:13px}
+.foot{position:relative}
+.selbar{position:absolute;right:14px;top:0;height:100%;padding-left:16px;background:var(--surface)}
+.selbar.flat .nf,.selbar:not(.flat) .of{display:none}
+.finfo span{max-width:250px;line-height:16px;text-align:right}
+.toast{white-space:normal;max-width:560px;text-align:center;line-height:1.4}
+.dr-f{align-items:center}
+/* вид как в Excel: плоская сетка без оформления */
+#tb.flat th,#tb.flat td{height:30px;padding:0 8px;font-size:13px;line-height:30px;vertical-align:middle;cursor:cell;--tw:1px;--tc:var(--line-strong);--rc:var(--line-strong)}
+#tb.flat thead th{height:34px;line-height:34px;font-size:12.5px;font-weight:600;color:var(--ink);text-align:right;--tw:0px;--bw:2px}
+#tb.flat tbody tr:first-child>td{--tw:0px}
+#tb.flat .fv,#tb.flat .fh{font-family:var(--f-mono);font-size:12.5px;text-align:right}
+#tb.flat .fl,#tb.flat .fn{position:sticky;z-index:2;text-align:left;text-overflow:ellipsis}
+#tb.flat thead .fk{z-index:5}
+#tb.flat .fn{padding:0 4px;text-align:center;font-size:12px;font-weight:400;color:var(--ink3);background:var(--surface2);cursor:pointer}
+#tb.flat .fe{--rw:2px}
+#tb.flat .fill{--rc:transparent;cursor:default}
+#tb.flat .fv.neg{color:var(--neg);font-weight:600}
+#tb.flat .fs{background:var(--sel)}
+#tb.flat .fn.hs{background:var(--sel);color:var(--ink)}
+#tb.flat .fs.et{--et:1.5px}#tb.flat .fs.eb{--eb:1.5px}#tb.flat .fs.el{--el:1.5px}#tb.flat .fs.er{--er:1.5px}
 .page{transition:opacity .22s ease}
 .page.fade{opacity:0;transition:opacity .13s ease}
 html.fson{overflow:hidden}
@@ -333,6 +353,8 @@ html.fson{overflow:hidden}
             </div>
             <div class="row r2">
               <button type="button" class="sw" id="ch-bad" role="switch" aria-checked="false" data-tip="Оставляет в таблице только товары, у которых есть красное слово: ниже плана, выше порога, мало остатка, убыток"><i></i><span>Только товары с проблемой</span><b id="bad-cnt"></b><em>выкл</em></button>
+              <button type="button" class="sw" id="ch-flat" role="switch" aria-checked="false" data-tip="Плоская таблица без оформления: удобно выделять и копировать числа"><i></i><span>Вид как в Excel</span><em>выкл</em></button>
+              <button type="button" class="btn s" id="btn-export" data-tip="Скачивает файл CSV текущего вида и периода. Он открывается в Excel двойным щелчком">Выгрузить в Excel</button>
               <span class="sp"></span>
               <div class="finfo" id="finfo" aria-live="polite"><span id="finfo-t"></span><button type="button" class="lnk" id="btn-all">Показать все</button></div>
             </div>
@@ -341,7 +363,7 @@ html.fson{overflow:hidden}
               <div class="foot">
                 <span id="hint"><kbd>Alt</kbd> и нажатие на цифру: вопрос или заметка</span>
                 <span class="sp"></span>
-                <div class="selbar" id="selbar"><span id="selsum"></span><button type="button" class="btn s" id="btn-copy">Копировать</button></div>
+                <div class="selbar" id="selbar"><span id="selsum"></span><button type="button" class="btn s nf" id="btn-copy" data-tip="В буфер идут артикул, товар, показатель, единица и даты вместе с числами. Клавиши Ctrl или ⌘ и C">Копировать с подписями</button><button type="button" class="btn s nf" id="btn-copy-n" data-tip="В буфер идут только значения выделенных ячеек, без подписей. Клавиши Ctrl или ⌘, Shift и C">Копировать только цифры</button><button type="button" class="btn s of" id="btn-copy-f" data-tip="В буфер идёт ровно то, что выделено. Клавиши Ctrl или ⌘ и C">Копировать</button></div>
               </div>
             </section>
           </div>
@@ -362,7 +384,7 @@ html.fson{overflow:hidden}
           <div class="tiles" id="tiles"></div>
           <div class="cat" id="cat" hidden></div>
         </div>
-        <div class="dr-f"><button type="button" class="btn" id="btn-reset">Сбросить</button><button type="button" class="btn dark" id="btn-done">Готово</button></div>
+        <div class="dr-f"><button type="button" class="btn s" id="btn-export2">Выгрузить в Excel</button><span class="sp"></span><button type="button" class="btn" id="btn-reset">Сбросить</button><button type="button" class="btn dark" id="btn-done">Готово</button></div>
       </aside>
 
       <aside class="dr" id="dr-why" aria-label="Разбор причины">
@@ -601,7 +623,7 @@ var VIEWS=[
 {id:'stock',n:'Остатки',rows:['orders','stockDays','stock','stockMp','stockOwn','toBuyer','fromBuyer','lost']},
 {id:'money',n:'Деньги',rows:['orders','profit','buyoutsRub','profitBA','adSpend','commission','logistics','cost','margin']}];
 var LABV={4:'utro',6:'utro6',17:'main'};
-var S={rows:[],subs:{},plan:'row',lastPlan:'row',changes:false,per:'7',from:0,to:0,cf:null,ct:null,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:40,full:false,pm:0,exec:true};
+var S={rows:[],subs:{},plan:'row',lastPlan:'row',changes:false,per:'7',from:0,to:0,cf:null,ct:null,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:40,full:false,pm:0,exec:true,flat:false};
 try{localStorage.removeItem('rnp-today');localStorage.removeItem('rnp-today-2')}catch(e){}
 function setPer(per,a,b){S.per=per;
   if(per==='today')S.from=S.to=HIST;else if(per==='custom'){S.from=S.cf=a;S.to=S.ct=b}else{S.to=HIST;S.from=HIST-(+per)+1}
@@ -619,22 +641,24 @@ function curView(){var x=S.rows.filter(function(id){return id!=='plan'}).join();
 setView('utro');
 var cols=[],vis=[],W={c0:248,period:166,plan:86,day:81};
 function exOn(pid,mid){return S.plan==='row'&&S.exec&&!!PK[mid]&&planM(pid,mid,MONTHS[0])!=null}
-function build(){
-  cols=[];if(S.per!=='today')cols.push({t:'period'});if(S.plan==='col')cols.push({t:'plan'});
-  for(var di=S.from;di<=S.to;di++)cols.push({t:di===HIST?'today':'day',di:di});
-  vis=[{pid:'all',mid:'orders',k:'s'}];
+function mk(flat){
+  var cs=[],vs=[{pid:'all',mid:'orders',k:'s'}],pr=flat?S.plan!=='off':S.plan==='row',di;
+  if(!flat&&S.per!=='today')cs.push({t:'period'});if(!flat&&S.plan==='col')cs.push({t:'plan'});
+  for(di=S.from;di<=S.to;di++)cs.push({t:di===HIST?'today':'day',di:di});
+  if(flat&&S.per!=='today')cs.push({t:'period'});
   PRODUCTS.forEach(function(p){
     if(S.onlyBad&&!pst(p.id))return;
-    var open=!!S.open[p.id];vis.push({pid:p.id,mid:'orders',k:'p',hdr:open});
+    var open=flat||!!S.open[p.id];if(!flat)vs.push({pid:p.id,mid:'orders',k:'p',hdr:open});
     if(!open)return;
     S.rows.forEach(function(mid){
       var has=!!PLN[mid]&&planM(p.id,mid,MONTHS[0])!=null;
-      vis.push({pid:p.id,mid:mid,k:'m',fa:mid==='orders'||(has&&S.plan!=='off')});
-      if(S.plan==='row'&&(has||mid==='orders'))vis.push({pid:p.id,mid:mid,k:'m',plan:true});
-      if(exOn(p.id,mid))vis.push({pid:p.id,mid:mid,k:'m',ex:true});
-      if(M[mid].sub&&S.subs[mid])M[mid].sub.forEach(function(x){vis.push({pid:p.id,mid:x,k:'m',sub:true})})});
+      vs.push({pid:p.id,mid:mid,k:'m',fa:mid==='orders'||(has&&S.plan!=='off')});
+      if(pr&&(has||(mid==='orders'&&!flat)))vs.push({pid:p.id,mid:mid,k:'m',plan:true});
+      if(pr&&S.exec&&PK[mid]&&has)vs.push({pid:p.id,mid:mid,k:'m',ex:true});
+      if(M[mid].sub&&S.subs[mid])M[mid].sub.forEach(function(x){vs.push({pid:p.id,mid:x,k:'m',sub:true})})});
   });
-}
+  return{vis:vs,cols:cs}}
+function build(){var x=mk(S.flat);vis=x.vis;cols=x.cols}
 function nk(row,c){return row.pid+'|'+row.mid+(row.plan?'|P':'')+(row.ex?'|E':'')+'|'+c.t+'|'+(c.di==null?'':c.di)}
 function cellVal(row,c){var a=S.from,b=S.to,f,pl;
   if(c.t==='plan')return row.plan||row.ex?null:planSum(row.pid,row.mid,a,b);
@@ -699,6 +723,7 @@ function cell(r,ci){
   return'<td class="'+cls+'"'+ex+' data-r="'+r+'" data-c="'+ci+'"><span class="n">'+n+'</span>'+w+'</td>'}
 function render(){
   if(S.onlyBad&&!badN()){setBad(true);syncUI()}
+  if(S.flat){closePop();hideTip();renderFlat();return}
   closePop();hideTip();build();
   var c0=W.c0+(S.photo?S.photo+6:0),sum=c0,h='<colgroup><col style="width:'+c0+'px">',i;
   cols.forEach(function(c){sum+=colW(c);h+='<col style="width:'+colW(c)+'px">'});
@@ -742,25 +767,95 @@ function applySel(){
   $('selbar').classList.toggle('on',!!q);
 }
 function safeName(s){s=String(s).replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test(s)?"'"+s:s}
-function copyText(){
+function nRows(n){return n+' '+plural(n,['строка','строки','строк'])}
+function selCopy(nums){
   var q=selRect();if(!q)return null;var head=['Артикул','Товар','Показатель','Единица'],L=[],nd=0,nr=0,r,c;
   for(c=q.c1;c<=q.c2;c++){var col=cols[c];if(col.t==='period')head.push('За период');else if(col.t==='plan')head.push('План за период');else{head.push(dFull(col.di));nd++}}
-  L.push(head.join('\t'));
+  if(!nums)L.push(head.join('\t'));
   for(r=q.r1;r<=q.r2;r++){var row=vis[r],p=P[row.pid],m=M[row.mid];if(row.hdr)continue;nr++;
-    var line=[p?p.sku:'',safeName(p?p.name:'Магазин целиком'),rowName(row),row.ex?'%':m.u];
+    var line=nums?[]:[p?p.sku:'',safeName(p?p.name:'Магазин целиком'),rowName(row),row.ex?'%':m.u];
     for(c=q.c1;c<=q.c2;c++)line.push(raw(cellVal(row,cols[c]),row.plan||row.ex||cols[c].t==='plan'?0:(m.d||0)));
     L.push(line.join('\t'))}
-  return{text:L.join('\n'),rows:nr,days:nd}}
-function copied(t){toast('Скопировано: '+t.rows+' '+plural(t.rows,['строка','строки','строк'])+', '+t.days+' '+plural(t.days,['день','дня','дней']))}
-function doCopy(){
-  var t=copyText();if(!t)return;
-  var fb=function(){var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok)toast('Не получилось скопировать, нажмите Ctrl и C')};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.text).then(function(){copied(t)},fb);else fb()}
+  return{text:L.join('\n'),msg:'Скопировано: '+(nums?'только цифры':'с подписями')+', '+nRows(nr)+', '+nd+' '+plural(nd,['день','дня','дней'])}}
+function curCopy(nums){return S.flat?flatCopy():selCopy(nums)}
+var copyOver=null;
+function doCopy(nums){
+  var t=curCopy(nums);if(!t)return;
+  var fb=function(){var ok=false;copyOver=t;try{ok=document.execCommand('copy')}catch(e){}copyOver=null;if(!ok)toast('Не получилось скопировать, нажмите Ctrl и C')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.text).then(function(){toast(t.msg)},fb);else fb()}
 function inField(){var a=document.activeElement;return!!a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'||a.tagName==='SELECT')}
 document.addEventListener('copy',function(e){
-  if(inField()||!S.sel||S.tab!=='ind'||!e.clipboardData)return;var t=copyText();if(!t)return;
-  e.clipboardData.setData('text/plain',t.text);e.preventDefault();copyPending=false;copied(t)});
+  if(inField()||S.tab!=='ind'||!e.clipboardData)return;var t=copyOver||curCopy(false);if(!t)return;
+  e.clipboardData.setData('text/plain',t.text);e.preventDefault();copyPending=false;toast(t.msg)});
+
+/* вид как в Excel: строка 0 это шапка, столбцы 0..3 это подписи, дальше дни и «За период» */
+var FH=['Товар','Артикул','Показатель','Единица'],FW=[40,150,88,200,58],fsel=null,fmode=null;
+function fText(r,c,rw){
+  if(r===0){if(c<4)return FH[c];var col=cols[c-4];return col.t==='period'?'За период':dFull(col.di)}
+  var row=vis[r-1],p=P[row.pid];
+  if(c===0)return p?p.name:'Магазин целиком';if(c===1)return p?p.sku:'';if(c===2)return rowName(row);if(c===3)return row.ex?'%':M[row.mid].u;
+  var v=cellVal(row,cols[c-4]),d=row.plan||row.ex?0:(M[row.mid].d||0);return rw?raw(v,d):fmt(v,d)}
+function fNeg(row,c){if(row.plan)return false;var v=cellVal(row,c);if(v==null)return false;
+  if(row.ex)return v<90&&(c.t==='period'||(c.t==='day'&&!(row.mid==='profit'&&c.di>=HIST-2)));
+  if(c.t==='period')return false;var s=st(row.pid,row.mid,c.di);
+  return!!s&&s.bad&&!(s.w==='Ниже плана'&&S.exec&&PK[row.mid]&&S.plan!=='off')}
+function renderFlat(){
+  build();var left=[0],i,h='<colgroup>';
+  for(i=0;i<5;i++){left.push(left[i]+FW[i]);h+='<col style="width:'+FW[i]+'px">'}
+  var sum=left[5];cols.forEach(function(c){var w=c.t==='period'?100:88;sum+=w;h+='<col style="width:'+w+'px">'});
+  h+='<col></colgroup><thead><tr><th class="fn fk" style="left:0" data-fall="1" title="Выделить всё">№</th>';
+  FH.forEach(function(t,c){h+='<th class="fl fk'+(c===3?' fe':'')+'" style="left:'+left[c+1]+'px" data-fr="0" data-fc="'+c+'">'+t+'</th>'});
+  cols.forEach(function(c,j){h+='<th class="fh" data-fr="0" data-fc="'+(4+j)+'">'+fText(0,4+j)+'</th>'});
+  h+='<th class="fill"></th></tr></thead><tbody>';
+  vis.forEach(function(row,k){var r=k+1,c,t;h+='<tr class="f"><td class="fn" style="left:0" data-frow="'+r+'">'+r+'</td>';
+    for(c=0;c<4;c++){t=esc(fText(r,c));h+='<td class="fl'+(c===3?' fe':'')+'" style="left:'+left[c+1]+'px" data-fr="'+r+'" data-fc="'+c+'" title="'+t+'">'+t+'</td>'}
+    cols.forEach(function(col,j){h+='<td class="fv'+(fNeg(row,col)?' neg':'')+'" data-fr="'+r+'" data-fc="'+(4+j)+'">'+fText(r,4+j)+'</td>'});
+    h+='<td class="fill"></td></tr>'});
+  tb.className='flat';tb.innerHTML=h+'</tbody>';tb.style.minWidth=sum+'px';S.fresh=null;S.freshSub=null;hovC=-1;applyFlatSel()}
+function fRect(){if(!fsel)return null;var a=fsel.a,b=fsel.b;return{r1:Math.min(a.r,b.r),r2:Math.max(a.r,b.r),c1:Math.min(a.c,b.c),c2:Math.max(a.c,b.c)}}
+function applyFlatSel(){
+  var q=fRect();if(q&&(q.r2>vis.length||q.c2>3+cols.length)){fsel=null;q=null}
+  tb.querySelectorAll('[data-fr]').forEach(function(x){var r=+x.dataset.fr,c=+x.dataset.fc,on=!!q&&r>=q.r1&&r<=q.r2&&c>=q.c1&&c<=q.c2,l=x.classList;
+    l.toggle('fs',on);l.toggle('et',on&&r===q.r1);l.toggle('eb',on&&r===q.r2);l.toggle('el',on&&c===q.c1);l.toggle('er',on&&c===q.c2)});
+  tb.querySelectorAll('[data-frow]').forEach(function(x){var r=+x.dataset.frow;x.classList.toggle('hs',!!q&&r>=q.r1&&r<=q.r2)});
+  if(q){var nc=q.c2-q.c1+1;$('selsum').textContent='Выделено: '+nRows(q.r2-q.r1+1)+', '+nc+' '+plural(nc,['столбец','столбца','столбцов'])}
+  $('selbar').classList.toggle('on',!!q)}
+function flatCopy(){
+  var q=fRect();if(!q)return null;var L=[],r,c,line;
+  for(r=q.r1;r<=q.r2;r++){line=[];for(c=q.c1;c<=q.c2;c++)line.push(r===0||c<4?safeName(fText(r,c)):fText(r,c,true));L.push(line.join('\t'))}
+  var nc=q.c2-q.c1+1;return{text:L.join('\n'),msg:'Скопировано как выделено: '+nRows(q.r2-q.r1+1)+', '+nc+' '+plural(nc,['столбец','столбца','столбцов'])}}
+function flatDown(e){
+  if(e.button!==0)return;try{tw.focus({preventScroll:true})}catch(x){}
+  var nR=vis.length,nC=3+cols.length,t=e.target,c,r,sh=e.shiftKey&&fsel;
+  if(t.closest('[data-fall]')){fsel={a:{r:0,c:0},b:{r:nR,c:nC}};fmode=null}
+  else if((c=t.closest('[data-frow]'))){r=+c.dataset.frow;if(sh){fsel.a.c=0;fsel.b={r:r,c:nC}}else fsel={a:{r:r,c:0},b:{r:r,c:nC}};fmode='row'}
+  else if((c=t.closest('[data-fr]'))){var pt={r:+c.dataset.fr,c:+c.dataset.fc};
+    if(pt.r===0){if(sh){fsel.a.r=0;fsel.b={r:nR,c:pt.c}}else fsel={a:{r:0,c:pt.c},b:{r:nR,c:pt.c}};fmode='col'}
+    else{if(sh)fsel.b=pt;else fsel={a:pt,b:pt};fmode='cell'}}
+  else return;
+  dragSel=true;applyFlatSel()}
+function flatOver(e){
+  if(!dragSel||!fsel||!fmode)return;var c=e.target.closest('[data-fr]'),rw=e.target.closest('[data-frow]'),r;
+  if(fmode==='row'){r=rw?+rw.dataset.frow:c?+c.dataset.fr:0;if(r<1)return;fsel.b.r=r}
+  else if(!c)return;
+  else if(fmode==='col')fsel.b.c=+c.dataset.fc;
+  else fsel.b={r:+c.dataset.fr,c:+c.dataset.fc};
+  applyFlatSel()}
+/* выгрузка: настоящий файл CSV, UTF-8 с меткой порядка байтов, разделитель «;» */
+function csvText(){
+  var x=mk(true),L=[],q=function(t){t=safeName(t);return/[;"\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+  L.push(FH.concat(x.cols.map(function(c){return c.t==='period'?'За период':dFull(c.di)})).join(';'));
+  x.vis.forEach(function(row){var p=P[row.pid],m=M[row.mid],d=row.plan||row.ex?0:(m.d||0);
+    L.push([q(p?p.name:'Магазин целиком'),p?p.sku:'',q(rowName(row)),row.ex?'%':m.u].concat(x.cols.map(function(c){return raw(cellVal(row,c),d)})).join(';'))});
+  return'\ufeff'+L.join('\r\n')+'\r\n'}
+function exportCsv(){
+  var name='rnp_'+iso(HIST)+'.csv',ok=false,emb=false;
+  try{var u=URL.createObjectURL(new Blob([csvText()],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+    a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);ok=true}catch(e){}
+  try{emb=window.self!==window.top}catch(e){emb=true}
+  toast(!ok?'Выгрузка здесь недоступна. Включите «Вид как в Excel» и скопируйте таблицу':emb?'Файл '+name+' выгружен. Если загрузка не началась, во встроенном окне она запрещена: включите «Вид как в Excel» и скопируйте таблицу':'Файл '+name+' выгружен',ok&&!emb?2200:7000)}
 tb.addEventListener('mousedown',function(e){
+  if(S.flat){flatDown(e);return}
   if(e.button!==0||e.target.closest('.why,.st,.tg,.sa,.lnk'))return;
   try{tw.focus({preventScroll:true})}catch(x){}
   var td=e.target.closest('td.v');
@@ -772,6 +867,7 @@ tb.addEventListener('mousedown',function(e){
   if(ml){S.sel={a:{r:+ml.dataset.rowsel,c:0},b:{r:+ml.dataset.rowsel,c:cols.length-1}};applySel()}
 });
 tb.addEventListener('mouseover',function(e){
+  if(S.flat){flatOver(e);return}
   var td=e.target.closest('td.v');
   if(dragSel&&td&&S.sel){var r=+td.dataset.r,c=+td.dataset.c;if(S.sel.b.r!==r||S.sel.b.c!==c){S.sel.b={r:r,c:c};applySel()}}
   if(td&&td.classList.contains('nt')&&!dragSel)showTip(td);else hideTip();
@@ -782,6 +878,7 @@ tb.addEventListener('mouseleave',function(){hideTip();hovCol(-1)});
 document.addEventListener('mouseup',function(){dragSel=false});
 function toggleSub(mid){S.subs[mid]=!S.subs[mid];S.freshSub=S.subs[mid]?mid:null;S.sel=null;syncUI();renderTiles();render()}
 tb.addEventListener('click',function(e){
+  if(S.flat)return;
   var w=e.target.closest('[data-w]');if(w){openWhy(w.dataset.w);return}
   var sa=e.target.closest('[data-sub]');if(sa){toggleSub(sa.dataset.sub);return}
   var pl=e.target.closest('[data-plan]');if(pl&&!e.altKey&&!e.shiftKey){showTab('plan',pl.dataset.plan,pl.dataset.pf);return}
@@ -789,11 +886,12 @@ tb.addEventListener('click',function(e){
   if(pc){var pid=pc.dataset.pid;S.open[pid]=!S.open[pid];S.fresh=S.open[pid]?pid:null;S.sel=null;render();return}
   var td=e.target.closest('td.v');if(td&&e.altKey){e.preventDefault();openPop(td)}
 });
-$('btn-copy').addEventListener('click',doCopy);
+$('btn-copy').addEventListener('click',function(){doCopy(false)});$('btn-copy-n').addEventListener('click',function(){doCopy(true)});$('btn-copy-f').addEventListener('click',function(){doCopy(false)});
+$('btn-export').addEventListener('click',exportCsv);$('btn-export2').addEventListener('click',exportCsv);
 
 /* окошко у цифры, подсказка заметки, сообщение */
 var pop=$('pop'),tip=$('tip'),popCell=null,toastT=0;
-function toast(s){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+function toast(s,ms){var t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},ms||2200)}
 function withUnit(mid,s){var u=M[mid].u;return u==='%'?s+'%':s+NB+u}
 function dayLabel(c){return c.t==='period'?'итог '+perRange():c.t==='plan'?'план за период':c.t==='today'?dShort(c.di)+', сегодня к 14:00':dShort(c.di)}
 function popTab(t){['q','n'].forEach(function(k){$('tab-'+k).setAttribute('aria-pressed',String(k===t));$('pane-'+k).classList.toggle('on',k===t)})}
@@ -963,7 +1061,8 @@ $('btn-full').addEventListener('click',function(){setFull(!S.full)});
 /* переключатели макета и строка управления */
 var swapN=0,selView=$('sel-view');
 selView.innerHTML=VIEWS.map(function(v){return'<option value="'+v.id+'">'+v.n+'</option>'}).join('')+'<option value="" disabled>Свой набор</option>';
-function swap(fn){fn();S.sel=null;syncUI();renderTiles();var n=++swapN;tw.classList.add('out');setTimeout(function(){if(n!==swapN)return;render();tw.classList.remove('out')},130)}
+function swap(fn){fn();S.sel=null;fsel=null;syncUI();renderTiles();var n=++swapN;tw.classList.add('out');setTimeout(function(){if(n!==swapN)return;render();tw.classList.remove('out')},130)}
+var HINT_N='<kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'')?'Option</kbd> (Alt)':'Alt</kbd>')+' и нажатие на цифру: вопрос или заметка';
 function press(id,on){$(id).setAttribute('aria-pressed',String(!!on))}
 function sw(id,on){var el=$(id);el.setAttribute('aria-checked',String(!!on));el.querySelector('em').textContent=on?'вкл':'выкл'}
 function badN(){return PRODUCTS.filter(function(p){return pst(p.id)}).length}
@@ -976,7 +1075,8 @@ function syncUI(){
   $('rows-note').textContent=cv==='utro'||cv==='utro6'||cv==='main'?'':'другой набор';selView.value=cv;
   press('sw-plan-row',S.plan==='row');press('sw-plan-col',S.plan==='col');press('sw-plan-off',S.plan==='off');
   press('sw-chg-0',!S.changes);press('sw-chg-1',S.changes);
-  press('pd-today',S.per==='today');press('pd-7',S.per==='7');press('pd-14',S.per==='14');press('pd-custom',S.per==='custom');sw('ch-bad',S.onlyBad);
+  press('pd-today',S.per==='today');press('pd-7',S.per==='7');press('pd-14',S.per==='14');press('pd-custom',S.per==='custom');sw('ch-bad',S.onlyBad);sw('ch-flat',S.flat);$('selbar').classList.toggle('flat',S.flat);
+  $('hint').innerHTML=S.flat?'В буфер идёт ровно то, что выделено. Заголовок столбца и номер строки выделяют их целиком':HINT_N;
   var n=badN(),all=PRODUCTS.length,fi=$('finfo');$('bad-cnt').textContent=n+' из '+all;
   fi.classList.toggle('on',S.onlyBad||!!S.noBad);fi.classList.toggle('msg',!S.onlyBad);
   $('finfo-t').textContent=S.onlyBad?(n%10===1&&n%100!==11?'Показан ':'Показаны ')+n+' '+plural(n,['товар','товара','товаров'])+' из '+all+', у которых есть проблема':'Проблемных товаров нет';
@@ -1003,12 +1103,13 @@ $('btn-show').addEventListener('click',applyCustom);
 pp.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();applyCustom()}});
 $('d-from').min=$('d-to').min=iso(0);$('d-from').max=$('d-to').max=iso(HIST);$('pp-h').textContent='Данные есть с '+dFull(0)+' по '+dFull(HIST);
 $('ch-bad').addEventListener('click',function(){swap(function(){setBad(!S.onlyBad)})});
+$('ch-flat').addEventListener('click',function(){swap(function(){S.flat=!S.flat})});
 $('btn-all').addEventListener('click',function(){swap(function(){setBad(false)})});
 
 /* подсказки у элементов управления: своя плашка поверх страницы, вёрстку не двигает */
 var hintEl=null,hintT=0;
 function showHint(el){var rc=el.getBoundingClientRect(),vw=document.documentElement.clientWidth;tip.textContent=el.dataset.tip;
-  tip.style.left=Math.max(8,Math.min(rc.left,vw-276))+'px';tip.style.top=(rc.bottom+8)+'px';tip.classList.add('on')}
+  tip.style.left=Math.max(8,Math.min(rc.left,vw-276))+'px';tip.style.top=(rc.bottom+8+tip.offsetHeight>window.innerHeight?Math.max(8,rc.top-tip.offsetHeight-8):rc.bottom+8)+'px';tip.classList.add('on')}
 function hint(el,wait){if(el===hintEl)return;clearTimeout(hintT);if(hintEl)hideTip();hintEl=el;if(el)hintT=setTimeout(function(){if(hintEl===el)showHint(el)},wait)}
 document.addEventListener('mouseover',function(e){hint(e.target.closest?e.target.closest('[data-tip]'):null,350)});
 document.addEventListener('focusin',function(e){hint(e.target.closest?e.target.closest('[data-tip]'):null,0)});
@@ -1018,18 +1119,22 @@ document.addEventListener('focusout',function(){hint(null,0)});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
     if(pp.classList.contains('on'))closePP();else if(popCell)closePop();else if(drWhy.classList.contains('on'))closeWhy();else if(drView.classList.contains('on'))closeView();
+    else if(S.flat&&fsel&&S.tab==='ind'){fsel=null;applyFlatSel()}
     else if(S.sel&&S.tab==='ind'){S.sel=null;applySel()}else if(S.full)setFull(false);
     return}
   if(!(e.ctrlKey||e.metaKey)||inField()||S.tab!=='ind')return;
-  if(e.code==='KeyC'&&S.sel){copyPending=true;setTimeout(function(){if(copyPending){copyPending=false;doCopy()}},90)}
-  if(e.code==='KeyA'&&document.activeElement===tw){e.preventDefault();S.sel={a:{r:0,c:0},b:{r:vis.length-1,c:cols.length-1}};applySel()}
+  if(e.code==='KeyC'&&(S.flat?fsel:S.sel)){
+    if(e.shiftKey&&!S.flat){e.preventDefault();doCopy(true)}
+    else{copyPending=true;setTimeout(function(){if(copyPending){copyPending=false;doCopy(false)}},90)}}
+  if(e.code==='KeyA'&&document.activeElement===tw){e.preventDefault();
+    if(S.flat){fsel={a:{r:0,c:0},b:{r:vis.length,c:3+cols.length}};fmode=null;applyFlatSel()}
+    else{S.sel={a:{r:0,c:0},b:{r:vis.length-1,c:cols.length-1}};applySel()}}
 });
 
 /* запуск */
 var IMG={p1:'organizer',p2:'jar',p3:'hangers',p4:'dish-rack',p5:'laundry-basket',p6:'shelf',p7:'drying-mat',p8:'hooks',p9:'storage-box'};
 PRODUCTS.forEach(function(p){p.img='img/'+IMG[p.id]+'.jpg'});
 $('cap-date').textContent='Сегодня '+dShort(HIST)+', данные к 14:00';
-if(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||''))$('hint').innerHTML='<kbd>Option</kbd> (Alt) и нажатие на цифру: вопрос или заметка';
 syncUI();renderTiles();renderPlan();render();
 })();
 </script>
