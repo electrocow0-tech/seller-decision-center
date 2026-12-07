@@ -227,8 +227,8 @@ td.calc .n{font-style:italic;color:var(--ink2)}
 .tw thead tr.chg th{--bw:1px;--bc:var(--line)}
 .tw tr.p>td{--tw:2px;--tc:var(--line-strong)}
 tr.p>td{background:var(--prow)}
-.tw tr.sbr>td{--tc:var(--grid-sub)}
-.tw tr.pl>td{--tw:0px}
+.tw tr.sbr>td{--tc:var(--line2)}
+.tw tr.gs>td,.tw tr.ge>td{--tc:var(--line-strong)}
 .tw tbody tr:first-child>td,.pw tbody tr:first-child>td{--tw:0px}
 .tw tbody tr:last-child>td,.pw tbody tr:last-child>td{--bw:1px}
 .tw .c0{--rw:2px;--rc:var(--line-strong)}
@@ -709,7 +709,8 @@ function render(){
   h+='</thead><tbody>';
   vis.forEach(function(row,r){
     var fresh=row.k==='m'&&(S.fresh===row.pid||(row.sub&&S.freshSub===M[row.mid].par));
-    h+='<tr class="'+(row.k==='m'?'m':'p')+(row.plan?' pl':'')+(row.ex?' pl ex':'')+(row.fa?' fa':'')+(row.sub?' sbr':'')+(fresh?' in':'')+'">'+firstCell(row,r);
+    var nx=vis[r+1],pv=vis[r-1],own=row.plan||row.ex,gs=!own&&nx&&(nx.plan||nx.ex)&&nx.pid===row.pid,ge=!own&&pv&&(pv.plan||pv.ex);
+    h+='<tr class="'+(row.k==='m'?'m':'p')+(row.plan?' pl':'')+(row.ex?' pl ex':'')+(row.fa?' fa':'')+(row.sub?' sbr':'')+(gs?' gs':'')+(ge?' ge':'')+(fresh?' in':'')+'">'+firstCell(row,r);
     if(!row.hdr){for(i=0;i<cols.length;i++)h+=cell(r,i);h+='<td class="fill"></td>'}
     h+='</tr>'});
   if(vis.length===1)h+='<tr class="m"><td class="c0"><span class="ml sb">Отклонений за вчера нет</span></td><td colspan="'+(cols.length+1)+'"></td></tr>';
