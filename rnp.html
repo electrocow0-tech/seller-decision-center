@@ -643,6 +643,30 @@ td.sp line.td{stroke:var(--sc,var(--spk));stroke-width:1.8;stroke-dasharray:2 2;
 td.sp.hot::after{top:2px;bottom:2px}
 td.sp path{fill:var(--sc,var(--spk))}
 td.sp path.ng{fill:var(--neg)}
+/* версия 12: план по дням столбцами. У каждого дня и недели пара «план | факт» под общей датой; шапка в две строки той же высоты 46 px.
+   План спокойнее факта: обычный вес, приглушённый тон, белый фон. Внутри пары тонкая светлая линия, между парами линия потемнее */
+#tb.bx thead tr.r1 th{height:28px}
+#tb.bx thead tr.r1 th[rowspan]{height:46px}
+#tb.bx thead tr.r2 th{top:28px;height:18px;line-height:18px;font-size:10.5px;color:var(--ink3);white-space:nowrap}
+#tb.bx thead th.pg{text-align:center;white-space:nowrap;--bw:1px;--bc:var(--line);--rc:var(--line-strong)}
+#tb.bx thead th.pg b{white-space:nowrap}
+#tb.bx thead th.pg .ev{display:inline;margin-left:5px}
+#tb.bx thead th[data-hp]{cursor:pointer}
+#tb.bx thead tr.r2 th.pp2{color:var(--ink2)}
+#tb.bx th.pp1,#tb.bx td.pp1,#tb.bx th.pp2,#tb.bx td.pp2{padding:0 4px}
+#tb.bx th.pp1,#tb.bx tbody.blk td.pp1{--rc:var(--line2)}
+#tb.bx th.pp2,#tb.bx tbody.blk td.pp2{--rc:var(--line-strong)}
+#tb.bx .pp2.tdy{--lw:0px}
+/* способ показа плана в «Настроить вид»: список, у каждого пункта короткое пояснение */
+.pbl{display:flex;flex-direction:column;border:1.5px solid var(--line-strong);border-radius:12px;overflow:hidden}
+.pbl button{display:flex;align-items:center;gap:8px;height:36px;flex:none;padding:0 12px;border:0;border-top:1px solid var(--line2);background:none;text-align:left;font-size:13px;color:var(--ink);transition:background .15s}
+.pbl button:first-child{border-top:0}
+.pbl button[hidden]{display:none}
+.pbl button b{font-weight:500}
+.pbl button span{font-size:12px;color:var(--ink3)}
+.pbl button:hover{background:var(--surface2)}
+.pbl button[aria-pressed="true"]{background:var(--brand-bg)}
+.pbl button[aria-pressed="true"] b{font-weight:600}
 </style>
 </head>
 <body>
@@ -750,8 +774,8 @@ td.sp path.ng{fill:var(--neg)}
           <h3 class="dh">Процент к плану</h3>
           <div class="stp">Красный ниже<input type="number" id="st-lo" min="50" max="100" step="5" aria-label="Красный ниже, процентов">%, зелёный от<input type="number" id="st-hi" min="90" max="150" step="5" aria-label="Зелёный от, процентов">%, между ними серый</div>
           <h3 class="dh">План в этом виде</h3>
-          <div class="seg soft" id="pb-seg" role="group" aria-label="Где стоит план"><button type="button" id="pb-col" data-pb="col">Столбцами</button><button type="button" id="pb-row" data-pb="row">Строками</button><button type="button" id="pb-off" data-pb="off">Скрыт</button></div>
-          <p class="dn" id="dv-blk" style="margin-top:10px">Столбцами: план дня, месяца и недели. Строками: под каждым показателем план и выполнение в процентах. Строки в этом виде постоянные, пять пар показателей; свой набор строк собирается в других видах.</p>
+          <div class="pbl" id="pb-seg" role="group" aria-label="Как показан план"><button type="button" id="pb-day" data-pb="day"><b>Столбцом по дням</b><span>план и факт каждого дня рядом</span></button><button type="button" id="pb-col" data-pb="col"><b>Столбцом слева</b><span id="pb-col-n">план дня</span></button><button type="button" id="pb-row" data-pb="row"><b>Строками</b><span>факт, план, выполнение</span></button><button type="button" id="pb-off" data-pb="off"><b>Скрыт</b></button></div>
+          <p class="dn" id="dv-blk" style="margin-top:10px">По дням: у каждого дня и недели пара столбцов, план и факт; факт красится по выполнению плана этого дня, сегодняшний неполный день не красится. Слева: план дня, месяца и недели. Строками: под каждым показателем план и выполнение в процентах. Строки в этом виде постоянные, пять пар показателей; свой набор строк собирается в других видах.</p>
           <p class="dn" id="dv-oth" style="margin-top:10px">Столбцами: узкий столбец «План за период». Строками: под показателем стоят план и выполнение в процентах.</p>
           <div id="dv-til">
             <h3 class="dh">Строки</h3>
@@ -1142,6 +1166,10 @@ var LABV={4:'utro',6:'utro6',17:'main'},PH=[0,28,40,56,72,96];
 function mcDef(){return{pday:1,pmonth:1,fmonth:1,mfact:1,spark:1,w3:1,w2:1,w1:1,wchg:1,wsum:1,wplan:1,wfc:1}}
 var S={rows:[],subs:{},plan:'row',lastPlan:'row',planB:'col',changes:false,per:'month',mo:0,from:0,to:0,cf:null,ct:null,onlyBad:false,open:{p1:true},notes:{},sel:null,cat:false,fresh:null,freshSub:null,tab:'ind',photo:56,full:false,pm:0,exec:true,flat:true,blk:true,
   calc:{price:'full',buy:'fact',drr:'ord',profit:'fc'},scheme:'all',heat:'plan',steps:{lo:90,hi:100},mc:mcDef(),nowOpen:true,sumOpen:true,pin:'pday',q:'',sort:'',sdir:-1,group:'',gopen:{},ft:'',fv:'',fmin:'',fmax:''};
+/* способ показа плана запоминается в браузере: у месяца свой, у остальных видов свой */
+function savePlan(){try{localStorage.setItem('rnp-plan-1',JSON.stringify({b:S.planB,n:S.plan,l:S.lastPlan}))}catch(e){}}
+try{(function(){var z=JSON.parse(localStorage.getItem('rnp-plan-1')||'null');if(!z)return;
+  if(['day','col','row','off'].indexOf(z.b)>=0)S.planB=z.b;if(['col','row','off'].indexOf(z.n)>=0)S.plan=z.n;if(z.l==='col'||z.l==='row')S.lastPlan=z.l})()}catch(e){}
 var MLIST=['2026-12','2026-11','2026-10'].map(function(k){var a=k.split('-');return moOf(HIST-Math.round((TODAY.getTime()-Date.UTC(+a[0],+a[1]-1,1))/864e5))});
 try{localStorage.removeItem('rnp-today');localStorage.removeItem('rnp-today-2');localStorage.removeItem('rnp-period-1')}catch(e){}
 function setPer(per,a,b){S.per=per;
@@ -1202,11 +1230,11 @@ function plist(){var q=S.q.trim().toLowerCase(),lo=num(S.fmin),hi=num(S.fmax);
 
 /* итоги месяца: месяц берётся по концу периода; полные дни кончаются вчера, сегодняшний неполный день в прогноз не входит */
 function ctx(){var mo=moOf(S.per==='month'?S.from:S.to),f=moFirst(mo),last=f+mo.days-1;return{mo:mo,first:Math.max(0,f),last:last,end:Math.min(last,HIST-1),days:mo.days}}
-function dayCols(cs,weeks){
-  for(var di=S.from;di<=S.to;di++){cs.push({t:di===HIST?'today':'day',di:di});
+function dayCols(cs,weeks,pp){var wp=!!pp&&weeks[0]==='wplan'&&weeks[1]==='wsum';
+  for(var di=S.from;di<=S.to;di++){if(pp)cs.push({t:'dp',di:di,pp:'p'});cs.push({t:di===HIST?'today':'day',di:di,pp:pp?'f':''});
     if(S.per==='month'&&weeks.length&&(dateOf(di).getUTCDay()===0||di===S.to)){
       var a=di,b=di;while(a>S.from&&dateOf(a).getUTCDay()!==1)a--;while(dateOf(b).getUTCDay()!==0&&b<X.last)b++;
-      weeks.forEach(function(t){cs.push({t:t,a:a,b:b,e:Math.min(b,HIST-1)})})}}}
+      weeks.forEach(function(t,j){cs.push({t:t,a:a,b:b,e:Math.min(b,HIST-1),pp:wp&&j<2?(j?'f':'p'):''})})}}}
 /* десять строк блока пятью парами; у четырёх пар есть способ расчёта */
 var SLOTS=[{g:'price',t:'Цена',n:'Средний чек'},{n:'Скидка площадки'},{g:'ord',t:'Заказы',n:'Сумма, ₽'},{n:'Штуки'},{g:'buy',t:'Выкупы',n:'Сумма, ₽'},{n:'Штуки'},{g:'drr',t:'Реклама',n:'Расход, ₽'},{n:'ДРР, %'},{g:'profit',t:'Прибыль',n:'Сумма, ₽'},{n:'Маржа, %'}];
 var MODES={
@@ -1228,15 +1256,15 @@ function slotMid(i){var c=S.calc;switch(i){case 0:return c.price==='spp'?'priceS
   case 7:return c.drr==='ord'?'drr':c.buy==='fact'?'drrBuy':'drrBuyFc';case 8:return c.profit==='fact'?'profitF':'profit';default:return c.profit==='fact'?'marginF':'margin'}}
 function mk(flat){
   X=ctx();PKC={};FL=plist();
-  var cs=[],vs=[],bl=[],ents=[{pid:'all',kind:'s'}],pc=S.planB==='col';
+  var cs=[],vs=[],bl=[],ents=[{pid:'all',kind:'s'}],pc=S.planB==='col',pp=S.planB==='day';
   if(S.group)sorted(uniq(FL,S.group),function(g){return'g|'+S.group+'|'+g}).forEach(function(g){var id='g|'+S.group+'|'+g;ents.push({pid:id,kind:'g'});if(S.gopen[id])mem(id).forEach(function(p){ents.push({pid:p.id,kind:'p'})})});
   else FL.forEach(function(p){ents.push({pid:p.id,kind:'p'})});
   if(S.blk){
-    var av=function(t){return!!S.mc[t]&&(pc||(t!=='pday'&&t!=='pmonth'))},pin=S.pin&&av(S.pin)?S.pin:'';
+    var av=function(t){return!!S.mc[t]&&(pc||t!=='pday'&&(pp||t!=='pmonth'))},pin=S.pin&&av(S.pin)?S.pin:'';
     if(pin)cs.push({t:pin,pin:true});
     if(S.sumOpen)['pday','pmonth','fmonth','mfact','spark','w3','w2','w1','wchg'].forEach(function(t){if(t!==pin&&av(t))cs.push({t:t})});
     if(S.per!=='month'&&S.per!=='today')cs.push({t:'period'});
-    dayCols(cs,['wsum','wplan','wfc'].filter(function(t){return S.mc[t]&&(pc||t!=='wplan')}));
+    dayCols(cs,(pp?['wplan','wsum','wfc']:['wsum','wplan','wfc']).filter(function(t){return S.mc[t]&&(pc||pp||t!=='wplan')}),pp);
     ents.forEach(function(e){var r0=vs.length;
       SLOTS.forEach(function(sl,si){var mid=slotMid(si),o=function(x){x.pid=e.pid;x.mid=mid;x.k='m';x.blk=true;x.si=si;vs.push(x)};
         o({});if(S.planB==='row'){o({plan:true});if(S.exec)o({ex:true})}});
@@ -1260,7 +1288,11 @@ function mk(flat){
   return{vis:vs,cols:cs,blk:bl}}
 function build(){var x=mk(isSheet());vis=x.vis;cols=x.cols;BLK=x.blk}
 function nk(row,c){return row.pid+'|'+row.mid+(row.plan?'|P':'')+(row.ex?'|E':'')+'|'+c.t+'|'+(c.di==null?(c.a==null?'':c.a):c.di)}
-function colTitle(c){switch(c.t){case'period':return'За период';case'plan':return'План за период';case'pday':return'План дня';case'pmonth':return'План месяца';case'fmonth':return'Прогноз месяца';case'mfact':return'Факт месяца';case'spark':return'График 30 дней';
+var MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function dMon(di,sp){var d=dateOf(di);return d.getUTCDate()+(sp||' ')+MS[d.getUTCMonth()]}
+function isDay(c){return c.t==='day'||c.t==='today'||c.t==='dp'}
+function ckey(c){return c.t==='dp'?'dp':c.pp==='f'&&c.t!=='wsum'?'df':c.t}
+function colTitle(c){if(c.pp&&isDay(c))return dMon(c.di)+(c.t==='dp'?' план':' факт');switch(c.t){case'period':return'За период';case'plan':return'План за период';case'pday':return'План дня';case'pmonth':return'План месяца';case'fmonth':return'Прогноз месяца';case'mfact':return'Факт месяца';case'spark':return'График 30 дней';
   case'w3':return'3 недели назад';case'w2':return'2 недели назад';case'w1':return'Последние 7 дней';case'wchg':return'Изменение за неделю';
   case'wsum':return'Итог недели с '+dShort(c.a)+' по '+dShort(Math.max(c.a,c.e));case'wplan':return'План недели с '+dShort(c.a)+' по '+dShort(c.b);case'wfc':return'Прогноз недели с '+dShort(c.a)+' по '+dShort(c.b);
   default:return dFull(c.di)}}
@@ -1279,6 +1311,7 @@ function cellVal(row,c){var pid=row.pid,mid=row.mid,t=c.t,f,pl,rg;
   if(t==='plan')return row.plan||row.ex||!(PLN[mid]||row.blk)?null:planSum(pid,mid,S.from,S.to);
   if(t==='pday'){pl=planMon(pid,mid,X.mo);return row.plan||row.ex||pl==null?null:M[mid].a==='sum'?pl/X.days:pl}
   if(t==='pmonth')return row.plan||row.ex?null:planMon(pid,mid,X.mo);
+  if(t==='dp')return row.plan||row.ex?null:planDay(pid,mid,c.di);
   if(t==='wplan')return row.plan||row.ex?null:planSum(pid,mid,c.a,c.b);
   if(t==='fmonth'||t==='wfc'){pl=t==='fmonth'?planMon(pid,mid,X.mo):planSum(pid,mid,c.a,c.b);if(row.plan)return pl;f=fcv(row.ex?planned(pid):pid,mid,c);return row.ex?(f==null||!pl?null:f/pl*100):f}
   if(t==='wchg'){if(row.plan||row.ex)return null;f=cellVal(row,{t:'w1'});pl=cellVal(row,{t:'w2'});return f==null||pl==null?null:f-pl}
@@ -1422,7 +1455,7 @@ function render(){
 }
 
 /* вид «Месяц, план и факт»: блок из десяти строк на магазин, группу и каждый товар; высота блока известна заранее, блоки дорисовываются порциями без перерисовки показанного */
-var BW={card:166,nl:132,nv:58,nc:22,gr:90,rn:126,sb:22,pday:72,pmonth:84,fmonth:126,mfact:84,spark:168,w1:88,w2:88,w3:88,wchg:88,period:96,day:72,today:116,wsum:84,wplan:84,wfc:126},RH=26,BGAP=10,blkN=0,stubAt=0,NC=0;
+var BW={card:166,nl:132,nv:58,nc:22,gr:90,rn:126,sb:22,dp:58,df:60,pday:72,pmonth:84,fmonth:126,mfact:84,spark:168,w1:88,w2:88,w3:88,wchg:88,period:96,day:72,today:116,wsum:84,wplan:84,wfc:126},RH=26,BGAP=10,blkN=0,stubAt=0,NC=0;
 function bH(){return(BLK.length?BLK[0].n:10)*RH+BGAP}
 function foldBtn(k,open,what){return'<button type="button" class="cb" data-fold="'+k+'" aria-expanded="'+open+'" aria-label="'+(open?'Свернуть ':'Показать ')+what+'" data-tip="'+(open?'Свернуть ':'Показать ')+what+'">'+CHEV+'</button>'}
 function bhead(c,i){var t=c.t,k=' data-hc="'+i+'"',e=X.end,r=function(a,b){return dShort(Math.max(0,a))+' по '+dShort(Math.max(0,b))},ev;
@@ -1442,7 +1475,14 @@ function bhead(c,i){var t=c.t,k=' data-hc="'+i+'"',e=X.end,r=function(a,b){retur
    case'wsum':return'<th class="wk"'+k+' data-tip="Факт недели по полным дням"><b>Итог недели</b>'+wkSub(c)+'</th>';
    case'wplan':return'<th class="wk plc"'+k+' data-tip="План на дни этой недели внутри месяца"><b>План недели</b>'+wkSub(c)+'</th>';
    default:return'<th class="wk"'+k+' data-tip="У законченной недели это её факт. У текущей это среднее по полным дням, умноженное на число дней недели. Рядом процент к плану недели"><b>Прогноз недели</b>и % к плану</th>'}}
-function bcls(c){var t=c.t;return(t==='day'?(wday(dateOf(c.di))>1?' we':''):t==='today'?' tdy':t==='pday'||t==='pmonth'?' sm plc':t==='period'?' per':t==='wplan'?' wk plc':t==='wsum'||t==='wfc'?' wk':' sm')+(c.pin?' pd':'')}
+function bcls(c){var t=c.t;return(t==='day'?(wday(dateOf(c.di))>1?' we':''):t==='today'?' tdy':t==='dp'?' plc':t==='pday'||t==='pmonth'?' sm plc':t==='period'?' per':t==='wplan'?' wk plc':t==='wsum'||t==='wfc'?' wk':' sm')+(c.pp?' pp'+(c.pp==='p'?1:2):'')+(c.pin?' pd':'')}
+/* шапка пары: сверху общая дата или неделя на оба столбца, ниже «план» и «факт» */
+function wkMon(c){var a=dateOf(c.a),b=dateOf(c.b);return'с '+(a.getUTCMonth()===b.getUTCMonth()?a.getUTCDate():dMon(c.a,NB))+' по '+dMon(c.b,NB)}
+function phead(c,i){var d=c.t==='dp',di=c.di,ev=d&&EVENTS[di];
+  return'<th class="pg" colspan="2" data-hp="'+i+'" data-tip="'+(d?(di===HIST?TODAY_TIP:'План этого дня и факт. Факт красится по выполнению плана дня'):'План на дни этой недели внутри месяца и факт по полным дням')+'">'+
+    (d?'<b>'+dMon(di,NB)+'</b>'+(di===HIST?'сегодня на '+UPD:di===HIST-1?'вчера':WD[dateOf(di).getUTCDay()])+(ev&&!S.changes?'<span class="ev">'+evText(ev.length)+'</span>':''):'<b>Неделя</b>'+wkMon(c))+
+    rzH('b.'+ckey(cols[i+1]))+'</th>'}
+function psub(c,i){return'<th class="'+c.k.trim()+'" data-hc="'+i+'">'+(c.pp==='p'?'план':'факт')+(c.t==='wplan'||c.t==='wsum'?' недели':'')+rzH('b.'+ckey(c))+'</th>'}
 function bcell(row,c,r,ci){
   var t=c.t,v,d,cls=c.k,txt,q;
   if(t==='spark')return'<td class="sp sm" data-sr="'+r+'">'+spark(row,r)+'</td>';
@@ -1451,7 +1491,7 @@ function bcell(row,c,r,ci){
   if(t==='day')cls+=heat(row,c,v);
   if(row.ex&&v!=null&&t!=='today'&&!(t==='day'&&row.mid==='profit'&&c.di>=HIST-2)){q=pstate(v,REV[row.mid]);cls+=q==='n'?' hn2':q==='p'?' tp':' tm'}
   if((t==='fmonth'||t==='wfc')&&!row.plan&&!row.ex){q=pctTo(row,c);txt='<span class="n">'+txt+'</span><i class="pct'+(q?' t'+q.s+'">'+fmt(q.p,0)+'%':'">')+'</i>'}
-  if((row.plan||t==='pday'||t==='pmonth'||t==='wplan')&&v!=null&&planCalc(row.pid,row.mid,X.mo))cls+=' calc';
+  if((row.plan||t==='pday'||t==='pmonth'||t==='wplan'||t==='dp')&&v!=null&&planCalc(row.pid,row.mid,X.mo))cls+=' calc';
   if(S.notes[nk(row,c)])cls+=' nt';
   return'<td class="v'+cls+'" data-r="'+r+'" data-c="'+ci+'">'+txt+'</td>'}
 /* столбик «Сейчас»: десять значений на эту минуту у магазина, группы и товара */
@@ -1505,16 +1545,18 @@ function blkNeed(){return Math.min(BLK.length,Math.max(4,Math.ceil((tw.scrollTop
 function padHTML(){return blkN<BLK.length?'<tbody id="pad"><tr><td colspan="'+NC+'" style="height:'+((BLK.length-blkN)*bH())+'px"></td></tr></tbody>':''}
 function renderBlk(){
   build();var spOn=cols.some(function(c){return c.t==='spark'});RH=(S.flat?26:30)+(spOn?4:0);
-  var no=S.nowOpen,hd='',ch='',i,
+  var no=S.nowOpen,two=cols.some(function(c){return c.pp}),rs=two?' rowspan="2"':'',hd='',h2='',ch='',i,
     h='<colgroup><col data-k="b.card">'+(no?'<col data-k="b.nl"><col data-k="b.nv">':'<col data-k="b.nc">')+'<col data-k="b.gr"><col data-k="b.rn">';
   stubAt=cols[0].pin?1:0;NC=cols.length+(no?7:6);
   cols.forEach(function(c,i){c.k=bcls(c);
-    if(i===stubAt){h+='<col data-k="b.sb">';hd+='<th class="stb">'+foldBtn('sum',S.sumOpen,'итоги месяца: план, прогноз, факт и недели')+'</th>';ch+='<th class="stb"></th>'}
-    h+='<col data-k="b.'+c.t+'">';hd+=(c.pin?bhead(c,i).replace('<th class="','<th class="pd '):bhead(c,i)).replace('</th>',rzH('b.'+c.t)+'</th>');
+    if(i===stubAt){h+='<col data-k="b.sb">';hd+='<th class="stb"'+rs+'>'+foldBtn('sum',S.sumOpen,'итоги месяца: план, прогноз, факт и недели')+'</th>';ch+='<th class="stb"></th>'}
+    h+='<col data-k="b.'+ckey(c)+'">';
+    if(c.pp){if(c.pp==='p')hd+=phead(c,i);h2+=psub(c,i)}
+    else hd+=(c.pin?bhead(c,i).replace('<th class="','<th class="pd '):bhead(c,i)).replace('<th','<th'+rs).replace('</th>',rzH('b.'+c.t)+'</th>');
     ch+='<th class="'+c.k+'">'+(c.t==='day'&&EVENTS[c.di]?'<span class="tag">'+(EVENTS[c.di].length>1?evText(EVENTS[c.di].length):esc(EVENTS[c.di][0]))+'</span>':'')+'</th>'});
-  h+='<col></colgroup><thead><tr><th class="cd c0">'+TLH.a+rzH('b.card')+'</th>'+
-    (no?'<th class="nl nh" colspan="2" data-tip="Что верно на эту минуту: остаток, запас в днях, прибыль после рекламы, маржа, органика, статус ABC и критичность"><b>Сейчас</b>на эту минуту'+foldBtn('now',true,'столбик «Сейчас»')+rzH('b.nl')+'</th>':'<th class="nc nh">'+foldBtn('now',false,'столбик «Сейчас»')+'</th>')+
-    '<th class="gr" colspan="2">'+TLH.b+rzH('b.rn')+'</th>'+hd+'<th class="fill"></th></tr>';
+  h+='<col></colgroup><thead><tr'+(two?' class="r1"':'')+'><th class="cd c0"'+rs+'>'+TLH.a+rzH('b.card')+'</th>'+
+    (no?'<th class="nl nh" colspan="2"'+rs+' data-tip=""Что верно на эту минуту: остаток, запас в днях, прибыль после рекламы, маржа, органика, статус ABC и критичность"><b>Сейчас</b>на эту минуту'+foldBtn('now',true,'столбик «Сейчас»')+rzH('b.nl')+'</th>':'<th class="nc nh"'+rs+'>'+foldBtn('now',false,'столбик «Сейчас»')+'</th>')+
+    '<th class="gr" colspan="2"'+rs+'>'+TLH.b+rzH('b.rn')+'</th>'+hd+'<th class="fill"'+rs+'></th></tr>'+(two?'<tr class="r2">'+h2+'</tr>':'');
   if(S.changes)h+='<tr class="chg"><th class="cd c0" colspan="'+(no?5:4)+'">Что меняли</th>'+ch+'<th class="fill"></th></tr>';
   h+='</thead>';
   if(!FL.length){blkN=BLK.length;h+='<tbody><tr class="m"><td class="emp" colspan="'+NC+'">По этому отбору товаров нет. Измените поиск или отбор</td></tr></tbody>'}
@@ -1561,10 +1603,11 @@ function applySel(){
   tb.querySelectorAll('td.v').forEach(function(td){var r=+td.dataset.r,c=+td.dataset.c,on=!!q&&r>=q.r1&&r<=q.r2&&c>=q.c1&&c<=q.c2,l=td.classList;
     l.toggle('sel',on);l.toggle('et',on&&r===q.r1);l.toggle('eb',on&&r===q.r2);l.toggle('el',on&&c===q.c1);l.toggle('er',on&&c===q.c2)});
   tb.querySelectorAll('th[data-hc]').forEach(function(th){var c=+th.dataset.hc;th.classList.toggle('hs',!!q&&c>=q.c1&&c<=q.c2)});
+  tb.querySelectorAll('th[data-hp]').forEach(function(th){var c=+th.dataset.hp;th.classList.toggle('hs',!!q&&c>=q.c1&&c+1<=q.c2)});
   tb.querySelectorAll('td[data-r0]').forEach(function(td){var r=+td.dataset.r0,row=vis[r];td.classList.toggle('rs',!!q&&((r>=q.r1&&r<=q.r2)||(row.k!=='m'&&pids[row.pid]===1)))});
   tb.querySelectorAll('td.rn').forEach(function(td){var r=+td.dataset.rowsel;td.classList.toggle('rs',!!q&&r>=q.r1&&r<=q.r2)});
   if(q){
-    for(r=q.c1;r<=q.c2;r++){if(cols[r].t==='day'||cols[r].t==='today')nd++;else if(cols[r].t!=='spark')ns++}
+    var dd={};for(r=q.c1;r<=q.c2;r++){if(isDay(cols[r]))dd[cols[r].di]=1;else if(cols[r].t!=='spark')ns++}nd=Object.keys(dd).length;
     var ks=Object.keys(pids),np=ks.filter(function(x){return!!P[x]}).length,ng=ks.length-np-(pids.all?1:0),nm=Object.keys(mids).length,parts=[];
     if(pids.all)parts.push(isFiltered()?'итог по отбору':'магазин целиком');
     if(ng)parts.push(ng+' '+plural(ng,['группа','группы','групп']));
@@ -1577,7 +1620,7 @@ function applySel(){
   $('selbar').classList.toggle('on',!!q);sumBar();
 }
 /* сумма, среднее и количество по выделенному. Рубли, штуки и проценты считаются отдельно; проценты и средние цены не складываются */
-var UN={'₽':'Рубли','шт':'Штуки','%':'Проценты','дней':'Дни','место':'Места','балл':'Баллы'};
+var PLC={dp:1,wplan:1,pday:1,pmonth:1},UN={'₽':'Рубли','шт':'Штуки','%':'Проценты','дней':'Дни','место':'Места','балл':'Баллы'};
 function statCells(){var o=[],q,r,c;
   if(isSheet()){q=fRect();if(q)for(r=Math.max(1,q.r1);r<=q.r2;r++)for(c=Math.max(4,q.c1);c<=q.c2;c++)o.push([vis[r-1],cols[c-4]])}
   else{q=selRect();if(q)for(r=q.r1;r<=q.r2;r++){if(vis[r].hdr)continue;for(c=q.c1;c<=q.c2;c++)o.push([vis[r],cols[c]])}}
@@ -1586,17 +1629,22 @@ function sumBar(){
   var el=$('sumbar'),g={},order=[],n=0,lv={},ct={},h='',notes=[];
   if(S.tab!=='ind'){el.classList.remove('on');return}
   statCells().forEach(function(x){var row=x[0],c=x[1],v=c.t==='spark'?null:cellVal(row,c);if(v==null||isNaN(v))return;
-    var u=row.ex?'%':M[row.mid].u,o=g[u];if(!o){o=g[u]={u:u,s:0,n:0,add:true,d:0,m:{}};order.push(u)}
+    var u=row.ex?'%':M[row.mid].u,pk=!row.ex&&(row.plan||!!PLC[c.t]),key=u+(pk?'#p':''),o=g[key];if(!o){o=g[key]={u:u,p:pk,s:0,n:0,add:true,d:0,m:{}};order.push(key)}
     o.s+=v;o.n++;o.m[row.mid]=1;if(row.ex||M[row.mid].a!=='sum')o.add=false;o.d=Math.max(o.d,row.ex?0:(M[row.mid].d||0));n++;
-    lv[P[row.pid]?'p':'t']=1;ct[c.t==='day'||c.t==='today'?'d':'s']=1});
+    lv[P[row.pid]?'p':'t']=1;ct[isDay(c)?'d':'s']=1});
   if(!n){el.classList.remove('on');return}
   var us=function(u){return u==='%'?'%':NB+u},num=function(v,d){return fmt(v,d)},avg=function(o){var a=o.s/o.n;return num(a,o.add?(Math.abs(a-Math.round(a))<1e-9?0:2):Math.max(o.d,1)+1)+us(o.u)},
     it=function(l,v,na){return'<span>'+l+'<b'+(na?' class="na"':'')+'>'+v+'</b></span>'};
-  if(order.length===1){var o=g[order[0]];
+  var o1=g[order[0]],o2=g[order[1]],fp=order.length===2&&o1.u===o2.u&&o1.p!==o2.p,nadd=function(u){return u==='%'?'проценты складывать нельзя, показано среднее по ячейкам':'такие значения складывать нельзя, показано среднее по ячейкам'};
+  /* в выделении план и факт одной единицы: суммы отдельно и выполнение плана */
+  if(fp){var f=o1.p?o2:o1,pl=o1.p?o1:o2;
+    h=(f.add&&pl.add?it('Факт: сумма',num(f.s,f.d)+us(f.u))+it('План: сумма',num(pl.s,pl.d)+us(pl.u))+(pl.s>0?it('Выполнение',fmt(f.s/pl.s*100,0)+'%'):''):it('Факт: среднее',avg(f))+it('План: среднее',avg(pl)))+it('Количество',n);
+    if(!(f.add&&pl.add))notes.push(nadd(f.u));else if(Object.keys(f.m).length>1)notes.push('в сумме сложены разные показатели')}
+  else if(order.length===1){var o=g[order[0]];
     h=it('Сумма',o.add?num(o.s,o.d)+us(o.u):'не складывается',!o.add)+it('Среднее',avg(o))+it('Количество',n);
     if(!o.add)notes.push(o.u==='%'?'проценты складывать нельзя, показано среднее по ячейкам':'такие значения складывать нельзя, показано среднее по ячейкам');
     else if(Object.keys(o.m).length>1)notes.push('в сумме сложены разные показатели')}
-  else{order.forEach(function(u){var o=g[u],nm=UN[u]||u;h+=o.add?it(nm+': сумма',num(o.s,o.d)+us(u))+it('среднее',avg(o)):it(nm+': среднее',avg(o))});
+  else{order.forEach(function(k){var o=g[k],nm=(UN[o.u]||o.u)+(o.p?', план':'');h+=o.add?it(nm+': сумма',num(o.s,o.d)+us(o.u))+it('среднее',avg(o)):it(nm+': среднее',avg(o))});
     h+=it('Количество',n);notes.push('единицы разные, поэтому считаем их отдельно')}
   if((lv.p&&lv.t)||(ct.d&&ct.s))notes.push('в выделении есть итоги: они посчитаны вместе с '+(ct.d&&ct.s?'днями':'товарами'));
   if(notes.length)h+='<em>'+notes.join('; ')+'</em>';
@@ -1609,13 +1657,13 @@ function safeName(s){s=String(s).replace(/[\t\r\n]+/g,' ');return/^[=+\-@]/.test
 function nRows(n){return n+' '+plural(n,['строка','строки','строк'])}
 function selCopy(nums){
   var q=selRect();if(!q)return null;var head=['Артикул','Товар','Показатель','Единица'],L=[],nd=0,nr=0,r,c;
-  for(c=q.c1;c<=q.c2;c++){head.push(colTitle(cols[c]));if(cols[c].t==='day'||cols[c].t==='today')nd++}
+  var dd={},nn=0;for(c=q.c1;c<=q.c2;c++){head.push(colTitle(cols[c]));if(isDay(cols[c])){dd[cols[c].di]=1;nn++}}nd=Object.keys(dd).length;
   if(!nums)L.push(head.join('\t'));
   for(r=q.r1;r<=q.r2;r++){var row=vis[r],p=P[row.pid],m=M[row.mid];if(row.hdr)continue;nr++;
     var line=nums?[]:[p?p.sku:'',safeName(ename(row.pid)),rowName(row),row.ex?'%':m.u];
     for(c=q.c1;c<=q.c2;c++)line.push(raw(cellVal(row,cols[c]),row.ex?0:(m.d||0)));
     L.push(line.join('\t'))}
-  var nc=q.c2-q.c1+1;return{text:L.join('\n'),msg:'Скопировано: '+(nums?'только цифры':'с подписями')+', '+nRows(nr)+', '+(nd===nc?nDays(nd):nc+' '+plural(nc,['столбец','столбца','столбцов']))}}
+  var nc=q.c2-q.c1+1;return{text:L.join('\n'),msg:'Скопировано: '+(nums?'только цифры':'с подписями')+', '+nRows(nr)+', '+(nn===nc?nDays(nd):nc+' '+plural(nc,['столбец','столбца','столбцов']))}}
 function curCopy(nums){return isSheet()?flatCopy():selCopy(nums)}
 var copyOver=null;
 function doCopy(nums){
@@ -1726,6 +1774,8 @@ tb.addEventListener('mousedown',function(e){
   var td=e.target.closest('td.v');
   if(td){if(e.altKey)return;var pt={r:+td.dataset.r,c:+td.dataset.c};
     if(e.shiftKey&&S.sel)S.sel.b=pt;else S.sel={a:pt,b:pt};dragSel=true;applySel();return}
+  var hp=e.target.closest('th[data-hp]');
+  if(hp){S.sel={a:{r:0,c:+hp.dataset.hp},b:{r:vis.length-1,c:+hp.dataset.hp+1}};applySel();return}
   var th=e.target.closest('th[data-hc]');
   if(th){S.sel={a:{r:0,c:+th.dataset.hc},b:{r:vis.length-1,c:+th.dataset.hc}};applySel();return}
   var ml=e.target.closest('[data-rowsel]');
@@ -1737,7 +1787,7 @@ tb.addEventListener('mouseover',function(e){
   if(dragSel&&td&&S.sel){var r=+td.dataset.r,c=+td.dataset.c;if(S.sel.b.r!==r||S.sel.b.c!==c){S.sel.b={r:r,c:c};applySel()}}
   if(td&&td.classList.contains('nt')&&!dragSel)showTip(td);else if(!e.target.closest('td.sp,[data-tip]'))hideTip();
   var th=td?null:e.target.closest('th[data-hc]'),hc=td?+td.dataset.c:th?+th.dataset.hc:-1;
-  hovCol(hc>=0&&cols[hc]&&(cols[hc].t==='day'||cols[hc].t==='today')?hc:-1);
+  hovCol(hc>=0&&cols[hc]&&isDay(cols[hc])?hc:-1);
 });
 /* мини-график: дата и значение дня под указателем */
 tb.addEventListener('mousemove',function(e){
@@ -1859,13 +1909,13 @@ function renderCat(){
       h+='<button type="button" class="ci" data-add="'+id+'"'+(m.na?' disabled title="'+m.na+'"':on?' disabled title="Уже в виде"':'')+'>'+esc(label(id))+'</button>'});
     h+='</div>'});
   $('cat').innerHTML=h}
-function setPlan(mode){if(S.blk){S.planB=mode;return}S.plan=mode;if(mode!=='off')S.lastPlan=mode}
+function setPlan(mode){if(S.blk)S.planB=mode;else{S.plan=mode;if(mode!=='off')S.lastPlan=mode}savePlan()}
 function afterView(){S.sel=null;syncUI();renderTiles();render()}
 function openView(){closeWhy();closeHow();drView.classList.add('on');$('btn-view').setAttribute('aria-expanded','true')}
 function closeView(){drView.classList.remove('on');$('btn-view').setAttribute('aria-expanded','false')}
 $('btn-view').addEventListener('click',function(){if(drView.classList.contains('on'))closeView();else openView()});
 $('btn-done').addEventListener('click',closeView);
-$('btn-reset').addEventListener('click',function(){S.pin='pday';S.changes=false;S.plan='row';S.lastPlan='row';S.planB='col';S.photo=56;S.exec=true;S.mc=mcDef();S.steps={lo:90,hi:100};S.nowOpen=S.sumOpen=true;setView('utro');setView('month');afterView()});
+$('btn-reset').addEventListener('click',function(){S.pin='pday';S.changes=false;S.plan='row';S.lastPlan='row';S.planB='col';S.photo=56;S.exec=true;S.mc=mcDef();S.steps={lo:90,hi:100};S.nowOpen=S.sumOpen=true;savePlan();setView('utro');setView('month');afterView()});
 $('ph-seg').addEventListener('click',function(e){var b=e.target.closest('[data-phs]');if(b)phStep(+b.dataset.phs)});
 $('cat').addEventListener('click',function(e){var b=e.target.closest('[data-add]');if(!b||b.disabled)return;var id=b.dataset.add;
   if(id==='plan')setPlan(S.lastPlan);else if(S.rows.indexOf(id)<0)S.rows.push(id);afterView()});
@@ -2006,7 +2056,7 @@ function syncUI(){
   [].forEach.call($('ph-lv').children,function(el,k){el.classList.toggle('on',k<i)});
   MCK.forEach(function(k){var el=$('mc-'+k);el.checked=!!S.mc[k];el.parentNode.hidden=!S.blk&&k!=='spark'&&k!=='wsum'});
   setVal('st-lo',S.steps.lo);setVal('st-hi',S.steps.hi);
-  $('dv-blk').hidden=!S.blk;$('dv-oth').hidden=S.blk;$('dv-til').hidden=S.blk;press('pb-col',pm==='col');press('pb-row',pm==='row');press('pb-off',pm==='off');
+  $('dv-blk').hidden=!S.blk;$('dv-oth').hidden=S.blk;$('dv-til').hidden=S.blk;press('pb-day',pm==='day');press('pb-col',pm==='col');press('pb-row',pm==='row');press('pb-off',pm==='off');$('pb-day').hidden=!S.blk;$('pb-col-n').textContent=S.blk?'план дня':'план за период';
   press('pm-0',S.pm===0);press('pm-1',S.pm===1);press('tab-ind',S.tab==='ind');press('tab-plan',S.tab==='plan');
   press('btn-full',S.full);$('btn-full').setAttribute('aria-label',S.full?'Свернуть':'Во весь экран');$('full-i').setAttribute('d',S.full?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
   var ind=S.tab==='ind';$('bg-ind').classList.toggle('on',ind);$('bg-plan').classList.toggle('on',!ind);$('btn-view').disabled=$('btn-export').disabled=!ind}
@@ -2077,7 +2127,7 @@ TOUR=[
 {t:'Столбик «Сейчас»',x:'Слева у каждого блока то, что верно на эту минуту: остаток и на сколько дней его хватит, какая часть прибыли остаётся после рекламы, маржа, доля органики, статус ABC и критичность. Столбик сворачивается стрелкой в шапке.',q:function(){var b=tb.querySelectorAll('tbody.blk')[1]||tb.querySelector('tbody.blk'),a=b.querySelectorAll('td.nv');return[tb.querySelector('th.nh'),a[a.length-1]]}},
 {t:'Пять пар строк и способ расчёта',x:'В блоке пять пар: цена, заказы, выкупы, реклама и прибыль. У цены, выкупов, рекламы и прибыли под названием подчёркнут способ расчёта. Нажмите на него и выберите другой: цифры пересчитаются во всех блоках.',q:function(){var b=tb.querySelector('tbody.blk'),a=b.querySelectorAll('td.rn');return[b.querySelector('td.gr'),a[a.length-1]]}},
 {t:'План, прогноз и факт месяца',x:'План дня закреплён слева. Дальше идут план месяца, прогноз по полным дням с процентом к плану, факт месяца и три последние семёрки дней с изменением. Каждый столбец включается галочкой в «Настроить вид», весь блок сворачивается стрелкой.',q:function(){var b=tb.querySelector('tbody.blk'),h=tb.querySelectorAll('thead th.sm');return[tb.querySelector('thead th.pd')||h[0],h[h.length-1],{b:b.getBoundingClientRect().bottom-10}]}},
-{t:'Дни и недели',x:'Дни идут неделями. После каждой недели стоят её итог, план и прогноз. Сегодняшний день неполный: он не красится и не входит в прогноз, в шапке видно время последнего обновления. Ширина столбца меняется, если потянуть его границу в шапке.',pre:function(){var d=tb.querySelector('thead th[data-hc]:not(.sm):not(.pd)');if(d)tw.scrollLeft=Math.max(0,d.offsetLeft-stickyW())},q:function(){var b=tb.querySelector('tbody.blk'),d=tb.querySelector('thead th[data-hc]:not(.sm):not(.pd)');return[d,{r:tw.getBoundingClientRect().right-18,b:b.getBoundingClientRect().bottom-10}]}},
+{t:'Дни и недели',x:'Дни идут неделями. После каждой недели стоят её итог, план и прогноз. Сегодняшний день неполный: он не красится и не входит в прогноз, в шапке видно время последнего обновления. Ширина столбца меняется, если потянуть его границу в шапке.',pre:function(){var d=tb.querySelector('thead th.pg')||tb.querySelector('thead th[data-hc]:not(.sm):not(.pd)');if(d)tw.scrollLeft=Math.max(0,d.offsetLeft-stickyW())},q:function(){var b=tb.querySelector('tbody.blk'),d=tb.querySelector('thead th.pg')||tb.querySelector('thead th[data-hc]:not(.sm):not(.pd)');return[d,{r:tw.getBoundingClientRect().right-18,b:b.getBoundingClientRect().bottom-10}]}},
 {t:'Подсветка дней',x:'Подсветка показывает, где день выполнил план, где вырос или упал ко вчера, где вершины и провалы месяца. Зелёный значит хорошо, красный плохо, серый посередине. У расхода на рекламу и ДРР наоборот: меньше значит лучше.',q:function(){return[$('btn-heat')]}},
 {t:'Поиск, сортировка, группы и отбор',x:'Они стоят прямо в шапке таблицы. Найдите товар по названию или артикулу, расставьте товары по заказам, прибыли или марже, соберите их в группы, оставьте нужную категорию или только товары с проблемой. Булавка выбирает столбец, закреплённый слева.',q:function(){return[$('tl-a'),$('tl-b')]}},
 {t:'Выделение, сумма и копирование',x:'Протяните мышью по ячейкам: внизу экрана появятся сумма, среднее и количество. Рубли, штуки и проценты считаются отдельно. Выделенное копируется с подписями или только цифрами, вся таблица выгружается в файл.',pre:function(){tw.scrollLeft=0},q:function(){return[document.querySelector('#view-ind .foot')]}},
